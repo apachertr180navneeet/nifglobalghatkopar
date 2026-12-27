@@ -446,36 +446,47 @@
             </ul>
         </div>
         <img class="cr-mannequin" src="{{ asset('images/contact-mannequin.png') }}" alt="" aria-hidden="true">
-        <form class="cr-form" onsubmit="event.preventDefault();alert('Thank you! We will contact you shortly.');this.reset()">
+        <form class="cr-form" method="POST" action="{{ route('enquiries.store') }}">
             @csrf
+            <input type="hidden" name="source" value="home">
+            @if (session('contact_success'))
+                <div class="full" style="padding:12px 14px;border-radius:10px;background:#ecfdf3;border:1px solid #86efac;color:#166534;font-size:.9rem;">
+                    {{ session('contact_success') }}
+                </div>
+            @endif
+            @if ($errors->any())
+                <div class="full" style="padding:12px 14px;border-radius:10px;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;font-size:.9rem;">
+                    {{ $errors->first() }}
+                </div>
+            @endif
             <label>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
-                <input name="name" required placeholder="Name *">
+                <input name="name" value="{{ old('name') }}" required placeholder="Name *">
             </label>
             <label>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                <input name="email" required type="email" placeholder="Email *">
+                <input name="email" value="{{ old('email') }}" required type="email" placeholder="Email *">
             </label>
             <label>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-                <input name="phone" required type="tel" placeholder="Phone *">
+                <input name="phone" value="{{ old('phone') }}" required type="tel" placeholder="Phone *">
             </label>
             <label>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>
-                <input name="subject" placeholder="Subject">
+                <input name="subject" value="{{ old('subject') }}" placeholder="Subject">
             </label>
             <label class="full">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
                 <select name="course" required>
                     <option value="">Course Interested In *</option>
-                    <option value="Fashion Design">Fashion Design</option>
-                    <option value="Interior Design">Interior Design</option>
-                    <option value="Design & Retail Management">Design &amp; Retail Management</option>
+                    <option value="Fashion Design" @selected(old('course') === 'Fashion Design')>Fashion Design</option>
+                    <option value="Interior Design" @selected(old('course') === 'Interior Design')>Interior Design</option>
+                    <option value="Design & Retail Management" @selected(old('course') === 'Design & Retail Management')>Design &amp; Retail Management</option>
                 </select>
             </label>
             <label class="full ta">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
-                <textarea name="message" rows="5" placeholder="Message"></textarea>
+                <textarea name="message" rows="5" placeholder="Message">{{ old('message') }}</textarea>
             </label>
             <button type="submit" class="full">SUBMIT ENQUIRY</button>
         </form>

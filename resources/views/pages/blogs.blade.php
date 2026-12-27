@@ -77,14 +77,21 @@
             @endforelse
         </div>
 
-        <div class="blp-news">
+        <div class="blp-news" id="newsletterForm">
             <div class="blp-news-title">
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                 <h2>Stay Updated</h2>
             </div>
             <p>Subscribe to our blog and get the latest updates on design trends, career tips and student stories.</p>
-            <form class="blp-news-form" onsubmit="event.preventDefault();alert('Thank you for subscribing to The Design Journal!');this.reset()">
-                <input type="email" required placeholder="Enter your email address">
+            @if (session('contact_success'))
+                <div style="margin:0 auto 12px;max-width:460px;padding:10px 14px;border-radius:10px;background:#ecfdf3;border:1px solid #86efac;color:#166534;font-size:.88rem;">
+                    {{ session('contact_success') }}
+                </div>
+            @endif
+            <form class="blp-news-form" method="POST" action="{{ route('enquiries.store') }}">
+                @csrf
+                <input type="hidden" name="source" value="blog-newsletter">
+                <input type="email" name="email" required placeholder="Enter your email address">
                 <button type="submit" aria-label="Subscribe">→</button>
             </form>
         </div>

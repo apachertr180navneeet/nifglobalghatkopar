@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Mail\EnquirySubmittedMail;
 use App\Models\Enquiry;
 use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class ContactAndSettingsTest extends TestCase
@@ -154,5 +156,54 @@ class ContactAndSettingsTest extends TestCase
 
         File::delete(public_path($logoPath));
         File::delete(public_path($faviconPath));
+    }
+
+    public function test_all_forms_send_email_with_form_title_and_subject_to_academics_email(): void
+    {
+        Mail::fake();
+
+        $cases = [
+            ['source' => 'home', 'expectedTitle' => 'Home Page Enquiry Form', 'name' => 'Karan Mehta', 'subject' => 'Fashion Inquiry'],
+            ['source' => 'contact', 'expectedTitle' => 'Contact Us Page Form', 'name' => 'Neha Kapoor', 'subject' => null],
+            ['source' => 'landing', 'expectedTitle' => 'Landing Page Enquiry Form', 'name' => 'Rohan Verma', 'subject' => null],
+            ['source' => 'landing-popup', 'expectedTitle' => 'Landing Page Popup Form', 'name' => 'Anjali Joshi', 'subject' => null],
+        ];
+
+        foreach ($cases as $c) {
+            $payload = [
+                'source' => $c['source'],
+                'name' => $c['name'],
+                'email' => 'test@example.com',
+                'phone' => '9876543210',
+                'course' => 'Fashion Design',
+            ];
+            if ($c['subject']) {
+                $payload['subject'] = $c['subject'];
+            }
+
+            $this->postJson('/enquiries', $payload)->assertOk();
+
+            Mail::assertSent(EnquirySubmittedMail::class, function (EnquirySubmittedMail $mail) use ($c) {
+                $mail->assertTo('ghatkopar.academics@gmail.com');
+                $envelope = $mail->envelope();
+                $rendered = $mail->render();
+
+                return str_contains($envelope->subject, $c['expectedTitle'])
+                    && str_contains($rendered, 'New Submission: '.$c['expectedTitle']);
+            });
+        }
+
+        // Blog newsletter form
+        $this->from('/blogs')->post('/enquiries', [
+            'source' => 'blog-newsletter',
+            'email' => 'reader@example.com',
+        ])->assertRedirect('/blogs#newsletterForm');
+
+        Mail::assertSent(EnquirySubmittedMail::class, function (EnquirySubmittedMail $mail) {
+            $mail->assertTo('ghatkopar.academics@gmail.com');
+
+            return str_contains($mail->envelope()->subject, 'Blog Newsletter Subscription Form')
+                && str_contains($mail->render(), 'New Submission: Blog Newsletter Subscription Form');
+        });
     }
 }
