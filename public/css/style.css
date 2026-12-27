@@ -2861,13 +2861,17 @@ footer li {
 
 .nf-pl a {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px
 }
 
 .nf-pl .fi {
     color: var(--red);
-    display: flex
+    display: flex;
+    flex: none;
+    width: 22px;
+    justify-content: center;
+    margin-top: 1px
 }
 
 .nf-row {

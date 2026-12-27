@@ -24,21 +24,15 @@
             <h4>Our Programmes</h4>
             <ul class="nf-pl">
                 <li>
-                    <a href="{{ route('programmes') }}">
+                    <a href="{{ route('programmes.fashion') }}">
                         <span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 4 3 5-2 9H9l-2-9 3-5z"/></svg></span>
-                        Fashion Design
+                        <span>{{ $navSpecialisations['fashion']->menu_label ?? 'Best Fashion Design Institute in Mumbai – NIF Global' }}</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('programmes') }}">
+                    <a href="{{ route('programmes.interior') }}">
                         <span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 17v2M19 17v2"/></svg></span>
-                        Interior Design
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('programmes') }}">
-                        <span class="fi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
-                        Design &amp; Retail Management
+                        <span>{{ $navSpecialisations['interior']->menu_label ?? 'Interior Design Institute in Mumbai – NIF Global' }}</span>
                     </a>
                 </li>
             </ul>
