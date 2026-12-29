@@ -62,6 +62,7 @@
     @include('partials.sticky-cta')
 
     <script src="{{ asset('js/main.js') }}?v={{ filemtime(public_path('js/main.js')) }}" defer></script>
+    <script src="{{ asset('js/snowfall.js') }}?v={{ filemtime(public_path('js/snowfall.js')) }}" defer></script>
     @stack('scripts')
 </body>
 </html>

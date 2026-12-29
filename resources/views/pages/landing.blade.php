@@ -383,5 +383,6 @@
     }
 })();
 </script>
+<script src="{{ asset('js/snowfall.js') }}?v={{ filemtime(public_path('js/snowfall.js')) }}" defer></script>
 </body>
 </html>
