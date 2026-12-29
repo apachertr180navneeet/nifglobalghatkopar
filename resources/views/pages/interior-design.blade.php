@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('html_lang', 'en-IN')
-@section('title', $spec?->meta_title ?: 'Interior Design Institute in Mumbai | Courses in Ghatkopar')
-@section('meta_description', $spec?->meta_description ?: 'Interior design courses in Ghatkopar: certificate, diploma, B.Voc and B.Des at NIF Global. AutoCAD, 3D rendering, studio and site work. Enquire today.')
+@section('title', 'Interior Design Institute in Mumbai | Courses in Ghatkopar')
+@section('meta_description', 'Interior design courses in Ghatkopar: certificate, diploma, B.Voc and B.Des at NIF Global. AutoCAD, 3D rendering, studio and site work. Enquire today.')
 @section('meta_robots', 'index, follow')
 @section('og_image', asset($spec?->banner_image ?: 'images/programmes/interior-hero-wide.jpg'))
 @if(!empty($spec?->meta_keywords))
@@ -17,8 +17,8 @@
 @section('content')
 @php
     $heroImage = $spec?->banner_image ?: 'images/programmes/interior-hero-wide.jpg';
-    $lastUpdatedIso = '2026-12-21';
-    $lastUpdatedLabel = 'December 21, 2026';
+    $lastUpdatedIso = '2026-12-29';
+    $lastUpdatedLabel = 'December 29, 2026';
     $pageUrl = $seoPageRule?->canonical_url ?: url('/interior-design-institute-in-mumbai');
     $faqItems = [
         [
@@ -65,27 +65,27 @@
         ],
         [
             'title' => 'Connections with recruiters',
-            'icon' => '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+            'icon' => '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
         ],
     ];
     $recognitions = [
         [
             'title' => 'NSDC / Skill India approval',
-            'text' => 'Skill-focused design training aligned with industry standards',
+            'text' => 'Verification details available from the admissions office.',
         ],
         [
             'title' => 'Government of Maharashtra affiliation',
-            'text' => 'Recognised academic pathway',
+            'text' => 'Affiliation reference available on request.',
         ],
         [
             'title' => 'NIF Global and London School of Trends certifications',
-            'text' => 'Dual industry certification across programmes',
+            'text' => 'Certificate details shared during admission counselling.',
         ],
     ];
 @endphp
 
 <div class="id-page">
-    {{-- 1. Compact Editorial Hero Banner --}}
+    {{-- 1. Hero Banner --}}
     <section class="id-hero">
         <img class="id-hero-bg"
              src="{{ asset($heroImage) }}"
@@ -96,7 +96,7 @@
              alt="Interior design students drafting in AutoCAD at NIF Global Ghatkopar studio">
         <div class="id-wrap id-hero-inner">
             <div class="id-hero-copy">
-                <h1>{{ $spec?->main_heading ?: 'Interior Design Institute in Mumbai: Courses in Ghatkopar' }}</h1>
+                <h1>Interior Design Institute in Mumbai: Courses in Ghatkopar</h1>
                 <p class="id-hero-line">Practical interior design training at Sanghvi Square, Ghatkopar West.</p>
                 <div class="id-hero-actions">
                     <a class="id-btn-hero" href="{{ route('contact') }}">Apply now <span aria-hidden="true">&rarr;</span></a>
@@ -111,24 +111,24 @@
         </div>
     </section>
 
-    {{-- 2. Introduction / About Interior Design Courses --}}
+    {{-- 2. Introduction (answer-first) --}}
     <section class="id-intro-band" aria-label="About Interior Design Courses">
         <div class="id-wrap">
             <p class="id-intro-copy">
-                NIF Global Ghatkopar is an interior design institute in Mumbai, located at Sanghvi Square, Ghatkopar West.
+                NIF Global Ghatkopar is an <strong>interior design institute in Mumbai</strong>, located at Sanghvi Square, Ghatkopar West.
                 We offer interior designing courses from one-year certificates to four-year B.Des degrees.
                 Each programme covers drafting, AutoCAD, 3D rendering and material study, with studio work and site visits.
             </p>
         </div>
     </section>
 
-    {{-- 3. Interior Design Courses & Programme Details --}}
+    {{-- 3. Courses offered --}}
     <section class="id-sec" aria-labelledby="courses-offered">
         <div class="id-wrap">
             <div class="id-sec-head">
                 <h2 id="courses-offered">Interior design courses in <em>Mumbai and Ghatkopar</em></h2>
             </div>
-            <p class="id-sec-sub">NIF Global Ghatkopar offers six interior design programmes, from a one-year Foundation Certificate to a four-year B.Des or Super Specialisation.</p>
+            <p class="id-sec-sub"><strong>Short answer:</strong> NIF Global Ghatkopar offers six interior design programmes, from a one-year Foundation Certificate to a four-year B.Des or Super Specialisation.</p>
 
             <div class="id-table-card">
                 <div class="id-table-scroll">
@@ -176,16 +176,17 @@
                     </table>
                 </div>
             </div>
+            <p class="id-table-footnote">Fees: Programme-wise fees are shared on enquiry.</p>
         </div>
     </section>
 
-    {{-- 4. Which Interior Design Course Is Right for You? --}}
+    {{-- 4. Which course is right for you --}}
     <section class="id-sec" aria-labelledby="right-course">
         <div class="id-wrap">
             <div class="id-sec-head">
                 <h2 id="right-course">Which interior design course in Ghatkopar is <em>right for you?</em></h2>
             </div>
-            <p class="id-sec-sub">Choose a B.Des or B.Voc degree for a longer academic route, or a certificate for a shorter, practical start.</p>
+            <p class="id-sec-sub"><strong>Short answer:</strong> Choose a B.Des or B.Voc degree for a longer academic route, or a certificate for a shorter, practical start.</p>
 
             <div class="id-card-grid-3">
                 <article class="id-photo-card">
@@ -232,16 +233,21 @@
                     </div>
                 </article>
             </div>
+
+            <div class="id-section-cta">
+                <a class="id-btn-maroon" href="{{ route('contact') }}">Talk to an advisor <span aria-hidden="true">&rarr;</span></a>
+            </div>
         </div>
     </section>
 
-    {{-- 5. What to Compare When Choosing Interior Design Colleges --}}
+    {{-- 5. Colleges for interior design in Mumbai: what to compare --}}
     <section class="id-sec" aria-labelledby="compare-colleges">
         <div class="id-wrap">
             <div class="id-sec-head">
                 <h2 id="compare-colleges">What should I compare when choosing <em>interior design colleges in Mumbai?</em></h2>
             </div>
             <p class="id-sec-sub"><strong>Short answer:</strong> Compare curriculum, studio hours, site exposure, faculty, recognition, location and transparency of fees and intake dates.</p>
+            <p class="id-compare-lead">When comparing interior design colleges in Mumbai, check these points:</p>
 
             <div class="id-checklist-box">
                 <ul class="id-checklist">
@@ -250,7 +256,7 @@
                             <span class="id-check-ic" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             </span>
-                            <span><strong>{{ $point['label'] }}</strong> &ndash; {{ $point['text'] }}</span>
+                            <span><strong>{{ $point['label'] }}:</strong> {{ $point['text'] }}</span>
                         </li>
                     @endforeach
                 </ul>
@@ -258,7 +264,7 @@
         </div>
     </section>
 
-    {{-- 6. What You Will Learn --}}
+    {{-- 6. What you will learn --}}
     <section class="id-sec" aria-labelledby="what-you-learn">
         <div class="id-wrap">
             <div class="id-sec-head">
@@ -308,14 +314,14 @@
             </div>
 
             <p class="id-inline-links">
-                <a class="id-link" href="{{ route('programmes') }}">&nearr; See the full design and retail programmes</a>
+                See the full <a class="id-link" href="{{ route('programmes') }}">design and retail programmes</a> list,
                 <span class="id-sep" aria-hidden="true">|</span>
-                <a class="id-link" href="{{ route('why-us') }}">Why students choose NIF Global</a>
+                or read <a class="id-link" href="{{ route('why-us') }}">why students choose NIF Global</a>.
             </p>
         </div>
     </section>
 
-    {{-- 7. Studio & Site Practice --}}
+    {{-- 7. Studio and site practice (<figure> + <figcaption>) --}}
     <section class="id-sec" aria-labelledby="studio-practice">
         <div class="id-wrap">
             <div class="id-sec-head">
@@ -323,36 +329,36 @@
             </div>
 
             <div class="id-card-grid-3" style="margin-top: 12px;">
-                <article class="id-practice-card">
+                <figure class="id-practice-card">
                     <div class="id-practice-media">
                         <img src="{{ asset('images/gallery/workshop-05.jpg') }}"
                              width="1024"
                              height="768"
                              loading="lazy"
                              style="object-position: center 25%;"
-                             alt="Interior design students presenting studio models and practical site projects at NIF Global">
+                             alt="Interior design students presenting studio models and practical site projects at NIF Global Ghatkopar">
                     </div>
-                    <div class="id-practice-body">
-                        <h3>Site visits</h3>
+                    <figcaption class="id-practice-body">
+                        <strong>Site visits</strong>
                         <p>Guided architectural and interior site visits across Mumbai</p>
-                    </div>
-                </article>
+                    </figcaption>
+                </figure>
 
-                <article class="id-practice-card">
+                <figure class="id-practice-card">
                     <div class="id-practice-media">
                         <img src="{{ asset('images/programmes/interior-studio-drafting.jpg') }}"
                              width="1344"
                              height="756"
                              loading="lazy"
-                             alt="Hands comparing wood, marble, brass, and linen material samples over a floor plan">
+                             alt="Site visit to a material market, Mumbai — comparing wood, marble, brass, and linen samples">
                     </div>
-                    <div class="id-practice-body">
-                        <h3>Material market tours</h3>
+                    <figcaption class="id-practice-body">
+                        <strong>Material market tours</strong>
                         <p>Vendor and market visits to see materials in use</p>
-                    </div>
-                </article>
+                    </figcaption>
+                </figure>
 
-                <article class="id-practice-card">
+                <figure class="id-practice-card">
                     <div class="id-practice-media">
                         <img src="{{ asset('images/contact-campus.jpg') }}"
                              width="546"
@@ -361,20 +367,21 @@
                              style="object-position: center center;"
                              alt="NIF Global Ghatkopar campus studio reception and project briefing space">
                     </div>
-                    <div class="id-practice-body">
-                        <h3>Client studio simulations</h3>
+                    <figcaption class="id-practice-body">
+                        <strong>Client studio simulations</strong>
                         <p>Projects based on client-style briefs</p>
-                    </div>
-                </article>
+                    </figcaption>
+                </figure>
             </div>
 
             <div class="id-section-cta">
                 <a class="id-btn-outline" href="{{ route('gallery') }}">View gallery <span aria-hidden="true">&rarr;</span></a>
             </div>
+            <p class="id-inline-links">See studio work and projects in the <a class="id-link" href="{{ route('gallery') }}">gallery</a>.</p>
         </div>
     </section>
 
-    {{-- 8. Placement Support (Single hairline-divided 5-column strip — NO Location section) --}}
+    {{-- 9. Placement support --}}
     <section class="id-sec" aria-labelledby="placement-support">
         <div class="id-wrap">
             <div class="id-sec-head">
@@ -394,7 +401,7 @@
         </div>
     </section>
 
-    {{-- 9. Fee Structure (Immediately after Placement Support, before Recognition & Certifications) --}}
+    {{-- Fee structure (immediately after Placement support, before Recognition) --}}
     <section class="id-sec" aria-labelledby="fee-structure">
         <div class="id-wrap">
             <div class="id-sec-head">
@@ -404,7 +411,7 @@
             <div class="id-fee-strip">
                 <div class="id-fee-cell">
                     <h3>Flexible Payment Options</h3>
-                    <p>Easy EMI and 0% interest plans for hassle-free learning.</p>
+                    <p>Contact admissions to confirm current payment plans and EMI options.</p>
                 </div>
                 <div class="id-fee-cell">
                     <h3>Personalised Guidance</h3>
@@ -412,7 +419,7 @@
                 </div>
                 <div class="id-fee-cell">
                     <h3>Programme-Wise Fees</h3>
-                    <p>Shared directly on enquiry for your chosen course (Foundation Certificate through B.Des or Super Specialisation).</p>
+                    <p>On enquiry for your chosen course (Foundation Certificate through B.Des or Super Specialisation).</p>
                 </div>
                 <div class="id-fee-cta">
                     <a class="id-btn-maroon" href="{{ route('contact') }}">Enquire Now <span aria-hidden="true">&rarr;</span></a>
@@ -422,7 +429,7 @@
         </div>
     </section>
 
-    {{-- 10. Recognition & Certifications (Reference Split Row) --}}
+    {{-- 10. Recognition and certifications --}}
     <section class="id-sec" aria-labelledby="recognition-certifications">
         <div class="id-wrap">
             <div class="id-recog-row">
@@ -441,7 +448,7 @@
         </div>
     </section>
 
-    {{-- 11. Eligibility, Intake & Admission --}}
+    {{-- 11. Eligibility, intake and admission --}}
     <section class="id-sec" aria-labelledby="eligibility-admission">
         <div class="id-wrap">
             <div class="id-sec-head">
@@ -461,21 +468,21 @@
                         <tbody>
                             <tr>
                                 <th scope="row">Eligibility</th>
-                                <td>Class 10th or 12th equivalent (programme-dependent; graduates welcome for Advanced / Specialisation certificates)</td>
+                                <td>Enquire for programme-wise minimum qualification (Class 10th/12th equivalent; graduates welcome for Advanced / Specialisation certificates)</td>
                             </tr>
                             <tr>
                                 <th scope="row">Next intake</th>
                                 <td>2027 admissions open &mdash; contact the Ghatkopar campus for batch start dates</td>
                             </tr>
                             <tr>
-                                <th scope="row">Application</th>
-                                <td>Apply through our <a class="id-link" href="{{ route('admission-2027') }}">2027 admissions page</a></td>
+                                <th scope="row">Entrance test</th>
+                                <td>On enquiry &mdash; confirm requirements with the admissions team</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-            <p class="id-updated">Last updated: <time datetime="{{ $lastUpdatedIso }}">{{ $lastUpdatedLabel }}</time></p>
+            <p class="id-inline-links">Apply through our <a class="id-link" href="{{ route('admission-2027') }}">2027 admissions page</a>.</p>
 
             <div class="id-section-cta">
                 <a class="id-btn-maroon" href="{{ route('admission-2027') }}">2027 admissions <span aria-hidden="true">&rarr;</span></a>
@@ -483,7 +490,7 @@
         </div>
     </section>
 
-    {{-- 12. Frequently Asked Questions --}}
+    {{-- 12. Frequently asked questions (matches FAQPage JSON-LD verbatim) --}}
     <section class="id-sec" aria-labelledby="interior-faqs">
         <div class="id-wrap">
             <div class="id-sec-head">
@@ -519,35 +526,39 @@
         '@graph' => [
             [
                 '@type' => 'EducationalOrganization',
+                '@id' => url('/') . '/#organization',
                 'name' => 'NIF Global Ghatkopar',
                 'url' => url('/'),
-                'telephone' => $siteSettings['contact_phone_1'] ?? '+91 8433-7777-88',
-                'email' => $siteSettings['contact_email'] ?? 'nifghatkopar6@gmail.com',
+                'telephone' => '+91-8433-777788',
+                'email' => 'nifghatkopar6@gmail.com',
                 'address' => [
                     '@type' => 'PostalAddress',
-                    'streetAddress' => '311, 311A, 312, Sanghvi Square, 3rd floor, M.G. Road, Ghatkopar West',
-                    'addressLocality' => 'Mumbai',
+                    'streetAddress' => 'Sanghvi Square, 3rd floor, M.G. Road',
+                    'addressLocality' => 'Ghatkopar West',
                     'addressRegion' => 'Maharashtra',
                     'postalCode' => '400086',
                     'addressCountry' => 'IN',
                 ],
+                'sameAs' => [
+                    'https://www.instagram.com/nifglobal.ghatkopar',
+                    'https://www.facebook.com/nifdghatkopar',
+                    'https://www.youtube.com/@nifghatkopar7661',
+                ],
             ],
             [
                 '@type' => 'WebPage',
-                'name' => 'Interior Design Institute in Mumbai | Courses in Ghatkopar',
+                '@id' => $pageUrl . '#webpage',
                 'url' => $pageUrl,
+                'name' => 'Interior Design Institute in Mumbai | Courses in Ghatkopar',
                 'inLanguage' => 'en-IN',
                 'dateModified' => $lastUpdatedIso,
+                'about' => ['@id' => url('/') . '/#organization'],
             ],
             [
                 '@type' => 'Course',
                 'name' => 'Interior Design Courses at NIF Global Ghatkopar',
                 'description' => 'Certificate, Diploma, B.Voc and B.Des interior design programmes covering AutoCAD, 3D rendering, studio work and site visits.',
-                'provider' => [
-                    '@type' => 'EducationalOrganization',
-                    'name' => 'NIF Global Ghatkopar',
-                    'url' => url('/'),
-                ],
+                'provider' => ['@id' => url('/') . '/#organization'],
             ],
             [
                 '@type' => 'FAQPage',

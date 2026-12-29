@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @section('html_lang', 'en-IN')
-@section('title', $spec?->meta_title ?: 'Best Fashion Design Institute in Mumbai – NIF Global Ghatkopar')
-@section('meta_description', $spec?->meta_description ?: 'Best Fashion Design Institute in Mumbai – NIF Global Ghatkopar. Certificate, Diploma, B.Des, B.Voc & M.Voc Fashion Design courses with celebrity mentorship.')
+@section('title', 'Fashion Design Institute in Mumbai | Courses in Ghatkopar')
+@section('meta_description', 'Fashion design courses in Ghatkopar: certificate, diploma, B.Voc and B.Des at NIF Global. Studio projects and portfolio support. Enquire today.')
 @section('meta_robots', 'index, follow')
-@section('og_image', asset('images/why-choose/wu-hero-studio.jpg'))
+@section('og_image', asset('images/programmes/fashion-hero-flatlay.jpg'))
 @if(!empty($spec?->meta_keywords))
     @section('meta_keywords', $spec->meta_keywords)
 @endif
@@ -18,55 +18,34 @@
 @section('content')
 @php
     $heroImage = 'images/why-choose/wu-hero-studio.jpg';
+    $lastUpdatedIso = '2026-12-29';
+    $lastUpdatedLabel = 'December 29, 2026';
     $pageUrl = $seoPageRule?->canonical_url ?: url('/best-fashion-design-institute-in-mumbai');
 
-    $defaultFaqs = [
-        [
-            'q' => 'What kind of fashion events can students participate in?',
-            'a' => 'Our students get exclusive opportunities to participate in prestigious events such as Lakmé Fashion Week, London Fashion Week, New York Fashion Week and Dubai Fashion Week. These platforms allow students to present their designs, network with professionals, and gain real-world industry exposure.',
-        ],
-        [
-            'q' => 'Are your courses government-recognised?',
-            'a' => 'Yes. All our programmes are approved by NSDC / Skill India and affiliated with Govt. of Maharashtra, alongside NIF Global and London School of Trends (LST) certifications.',
-        ],
-        [
-            'q' => 'Do you offer flexible learning options?',
-            'a' => 'Yes, we offer 1-year certificate, 3-year B.Voc, 4-year B.Des, and 2-year M.Voc pathways with easy EMI and 0% interest fee plans.',
-        ],
-        [
-            'q' => 'What support do students receive for job placements?',
-            'a' => 'Our placement cell provides portfolio curation, resume-building, mock interviews, live internships, and direct recruiter connections.',
-        ],
-        [
-            'q' => "How convenient is the institute's location for daily commuting?",
-            'a' => 'Located at Sanghvi Square, Ghatkopar West, Mumbai — 2 min walking distance from Ghatkopar West Metro and local train station for effortless daily commuting.',
-        ],
-    ];
-    $faqItems = !empty($spec?->faqs) ? $spec->faqs : $defaultFaqs;
-
-    $defaultCertCards = [
-        ['title' => 'One-Year Foundation Program', 'desc' => 'Build a strong base in fashion design, textiles and garment construction.', 'image' => 'images/programmes/cert-1yr-embroidery.jpg'],
-        ['title' => 'Two-Years Advanced Program', 'desc' => 'Deepen your design skills with specialized learning and industry projects.', 'image' => 'images/why-choose/sketch-gown.jpg'],
-        ['title' => '3 Years Specialization Certificate', 'desc' => 'A comprehensive program with advanced training, internships and a final collection.', 'image' => 'images/programmes/cert-3yr-sewing.jpg'],
-        ['title' => 'Eight Semester 4 Years Super Specialization', 'desc' => 'An industry-aligned program for in-depth creative, technical and professional development.', 'image' => 'images/why-choose/designer-mannequin.jpg'],
-    ];
-    $certCards = !empty($spec?->cert_cards) ? $spec->cert_cards : $defaultCertCards;
-
-    $studioCards = [
-        ['title' => 'Design & Illustration', 'desc' => 'Concept sketches, colour stories and fashion portfolio plates.', 'image' => 'images/why-choose/sketch-gown.jpg', 'pos' => 'center 18%'],
-        ['title' => 'Draping & Construction', 'desc' => 'Garment assembly, finishing and sewing lab practice.', 'image' => 'images/programmes/cert-3yr-sewing.jpg', 'pos' => 'center center'],
-        ['title' => 'Textiles & Embroidery', 'desc' => 'Surface ornamentation, fabric study and couture craft.', 'image' => 'images/programmes/cert-1yr-embroidery.jpg', 'pos' => 'center center'],
-        ['title' => 'Student Collections', 'desc' => 'Runway presentations and showcase events at NIF Global.', 'image' => 'images/gallery/gallery-04.jpg', 'pos' => 'center 20%'],
+    $programmes = [
+        ['name' => 'Foundation Certificate in Fashion Design', 'duration' => '1 year', 'award' => 'Certificate', 'type' => 'cert'],
+        ['name' => 'Advanced Certificate in Fashion Design', 'duration' => '2 years', 'award' => 'Advanced Certificate', 'type' => 'cert'],
+        ['name' => 'Specialisation Certificate in Fashion Design', 'duration' => '3 years', 'award' => 'Specialisation Certificate', 'type' => 'cert'],
+        ['name' => 'B.Voc in Fashion Design', 'duration' => '3 years', 'award' => 'B.Voc', 'type' => 'deg'],
+        ['name' => 'B.Des in Fashion Design', 'duration' => '4 years', 'award' => 'B.Des', 'type' => 'deg'],
+        ['name' => 'Super Specialisation in Fashion Design', 'duration' => '4 years (8 semesters)', 'award' => 'Super Specialisation', 'type' => 'deg'],
     ];
 
     $comparePoints = [
-        ['label' => 'Curriculum', 'text' => 'Does it cover design, textiles, construction and industry tools?'],
-        ['label' => 'Studio hours', 'text' => 'Do you get enough practice time in labs and studios?'],
-        ['label' => 'Industry exposure', 'text' => 'Are there opportunities to work on live projects and real briefs?'],
-        ['label' => 'Faculty', 'text' => 'Are the trainers experienced and industry-aware?'],
-        ['label' => 'Recognition', 'text' => 'Are the programmes affiliated or credible?'],
-        ['label' => 'Location', 'text' => 'Is it easily accessible by metro or railway?'],
-        ['label' => 'Transparency', 'text' => 'Are fees, duration and course details clearly shared?'],
+        ['label' => 'Curriculum', 'text' => 'Current software, textiles and garment construction taught in each year'],
+        ['label' => 'Studio hours', 'text' => 'How much time students spend on live projects'],
+        ['label' => 'Industry exposure', 'text' => 'Real briefs, site visits and recruiter contact'],
+        ['label' => 'Faculty', 'text' => 'Teachers with industry experience, named on the page'],
+        ['label' => 'Recognition', 'text' => 'Documents for approvals and affiliations'],
+        ['label' => 'Location', 'text' => 'Commute from your home'],
+        ['label' => 'Transparency', 'text' => 'Published fees, eligibility and intake dates'],
+    ];
+
+    $studioCards = [
+        ['title' => 'Design & Illustration', 'desc' => 'Concept sketches, colour stories and fashion portfolio plates.', 'image' => 'images/why-choose/sketch-gown.jpg', 'w' => 864, 'h' => 1152, 'pos' => 'center 18%'],
+        ['title' => 'Draping & Construction', 'desc' => 'Garment assembly, finishing and sewing lab practice.', 'image' => 'images/programmes/cert-3yr-sewing.jpg', 'w' => 1344, 'h' => 756, 'pos' => 'center center'],
+        ['title' => 'Textiles & Embroidery', 'desc' => 'Surface ornamentation, fabric study and couture craft.', 'image' => 'images/programmes/cert-1yr-embroidery.jpg', 'w' => 1344, 'h' => 756, 'pos' => 'center center'],
+        ['title' => 'Student Collections', 'desc' => 'Student garments and studio showcase at NIF Global Ghatkopar.', 'image' => 'images/gallery/gallery-04.jpg', 'w' => 1024, 'h' => 576, 'pos' => 'center 20%'],
     ];
 
     $placementItems = [
@@ -88,28 +67,45 @@
         ],
         [
             'title' => 'Connections with recruiters',
-            'icon' => '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+            'icon' => '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
         ],
     ];
 
     $recognitions = [
+        ['title' => 'NSDC / Skill India approval', 'text' => 'Verification details available from the admissions office.'],
+        ['title' => 'Government of Maharashtra affiliation', 'text' => 'Affiliation reference available on request.'],
+        ['title' => 'NIF Global and London School of Trends (LST) certificates', 'text' => 'Certificate details shared during admission counselling.'],
+    ];
+
+    $faqItems = [
         [
-            'title' => 'NSDC / Skill India approval',
-            'text' => 'Skill-focused design training aligned with industry standards',
+            'q' => 'Which fashion design course is best after 12th?',
+            'short' => 'It depends on whether you want a degree or a shorter practical certificate. Compare the programme table above.',
+            'a' => 'It depends on whether you want a degree or a shorter practical certificate. Compare the programme table above.',
+            'link_url' => url('/blogs/b-des-vs-bvoc-in-fashion-design-which-course-is-right-for-you'),
+            'link_text' => 'B.Des vs B.Voc in fashion design',
+            'link_prefix' => 'For a deeper comparison, read ',
         ],
         [
-            'title' => 'Government of Maharashtra affiliation',
-            'text' => 'Recognised academic pathway',
+            'q' => 'What placement support is offered?',
+            'short' => 'Portfolio curation, résumé building, mock interviews, live internships and direct recruiter connections.',
+            'a' => 'Portfolio curation, résumé building, mock interviews, live internships and direct recruiter connections.',
         ],
         [
-            'title' => 'NIF Global and London School of Trends certifications',
-            'text' => 'Dual industry certification across programmes',
+            'q' => 'Is the location convenient?',
+            'short' => "Yes. The campus is about two minutes' walk from Ghatkopar West Metro and the local train station.",
+            'a' => "Yes. The campus is about two minutes' walk from Ghatkopar West Metro and the local train station.",
+        ],
+        [
+            'q' => 'Which is the best institute for fashion design in Mumbai?',
+            'short' => 'The right institute depends on your goal, budget and schedule. Compare curriculum, studio hours, faculty, recognition and fees using the checklist above.',
+            'a' => 'The right institute depends on your goal, budget and schedule. Compare curriculum, studio hours, faculty, recognition and fees using the checklist above. Then visit the campus or call to ask for the course outline.',
         ],
     ];
 @endphp
 
 <div class="id-page">
-    {{-- 1. Compact Editorial Hero Banner --}}
+    {{-- 1. Hero --}}
     <section class="id-hero">
         <img class="id-hero-bg"
              src="{{ asset($heroImage) }}"
@@ -118,10 +114,10 @@
              fetchpriority="high"
              loading="eager"
              style="object-position: 62% 28%;"
-             alt="Fashion design studio with draped burgundy gown, sketches and swatches at NIF Global Ghatkopar">
+             alt="Fashion design students working on garment construction at NIF Global Ghatkopar studio">
         <div class="id-wrap id-hero-inner">
             <div class="id-hero-copy">
-                <h1>{{ $spec?->main_heading ?: 'Best Fashion Design Institute in Mumbai' }}</h1>
+                <h1>Fashion Design Institute in Mumbai: Courses in Ghatkopar</h1>
                 <p class="id-hero-line">Practical fashion design training at Sanghvi Square, Ghatkopar West.</p>
                 <div class="id-hero-actions">
                     <a class="id-btn-hero" href="{{ route('contact') }}">Apply now <span aria-hidden="true">&rarr;</span></a>
@@ -139,23 +135,27 @@
     {{-- 2. Introduction --}}
     <section class="id-intro-band" aria-label="About Fashion Design Courses">
         <div class="id-wrap">
-            <p class="id-intro-copy">
-                {{ $spec?->banner_text ?: 'At NIF Global Ghatkopar, we offer industry-relevant Fashion Design programmes that blend creative exploration with practical learning. Our curriculum is designed to nurture original thinking, build technical expertise and prepare students for diverse career opportunities in the fashion industry.' }}
+            <p class="id-intro-copy id-intro-copy--lg">
+                NIF Global Ghatkopar is a <strong>fashion design institute in Mumbai</strong>, located at Sanghvi Square, Ghatkopar West.
+                We offer fashion designing courses from one-year certificates to four-year B.Des degrees.
+                Each programme covers design development, textiles and garment construction, so students build a portfolio while they study.
             </p>
         </div>
     </section>
 
-    {{-- 3. Fashion Design Courses & Programme Details --}}
+    {{-- 3. Programmes --}}
     <section class="id-sec" aria-labelledby="courses-offered">
         <div class="id-wrap">
             <div class="id-sec-head">
                 <h2 id="courses-offered">Fashion design courses in <em>Mumbai and Ghatkopar</em></h2>
             </div>
+            <p class="id-sec-sub"><strong>Short answer:</strong> NIF Global Ghatkopar offers six fashion design programmes, from a one-year Foundation Certificate to a four-year B.Des or Super Specialisation.</p>
+            <p class="id-sec-sub" style="margin-top: -6px;">Our fashion design classes in Mumbai run as full programmes, from a one-year certificate to a four-year degree. Contact our admissions team to confirm batch timings and intake dates.</p>
 
-            <div class="id-table-card" style="margin-top: 10px;">
+            <div class="id-table-card">
                 <div class="id-table-scroll">
-                    <table class="id-table">
-                        <caption>Fashion design courses at NIF Global Ghatkopar</caption>
+                    <table class="id-table id-table--stack">
+                        <caption>Fashion design programmes at NIF Global Ghatkopar</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Programme</th>
@@ -164,44 +164,33 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Foundation Certificate in Fashion Design</td>
-                                <td>1 year</td>
-                                <td>Certificate</td>
-                            </tr>
-                            <tr>
-                                <td>Advanced Certificate in Fashion Design</td>
-                                <td>2 years</td>
-                                <td>Advanced Certificate</td>
-                            </tr>
-                            <tr>
-                                <td>Specialisation Certificate in Fashion Design</td>
-                                <td>3 years</td>
-                                <td>Specialisation Certificate</td>
-                            </tr>
-                            <tr>
-                                <td>B.Voc in Fashion Design</td>
-                                <td>3 years</td>
-                                <td>B.Voc</td>
-                            </tr>
-                            <tr>
-                                <td>B.Des in Fashion Design</td>
-                                <td>4 years</td>
-                                <td>B.Des</td>
-                            </tr>
-                            <tr>
-                                <td>Super Specialisation in Fashion Design</td>
-                                <td>4 years (8 semesters)</td>
-                                <td>Super Specialisation</td>
-                            </tr>
+                            @foreach($programmes as $prog)
+                                <tr>
+                                    <td data-label="Programme">
+                                        <span class="id-prog-name">
+                                            <span class="id-prog-ic" aria-hidden="true">
+                                                @if($prog['type'] === 'deg')
+                                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                                                @else
+                                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                                @endif
+                                            </span>
+                                            <span>{{ $prog['name'] }}</span>
+                                        </span>
+                                    </td>
+                                    <td data-label="Duration">{{ $prog['duration'] }}</td>
+                                    <td data-label="Award">{{ $prog['award'] }}</td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
             </div>
+            <p class="id-table-footnote">Fees: On enquiry until confirmed. Explore <a class="id-link" href="{{ route('programmes') }}">all design programmes</a>.</p>
         </div>
     </section>
 
-    {{-- 4. Which programme is right for you? --}}
+    {{-- 4. Which programme is right for you --}}
     <section class="id-sec" aria-labelledby="right-programme">
         <div class="id-wrap">
             <div class="id-sec-head">
@@ -215,11 +204,15 @@
                              width="1344"
                              height="756"
                              loading="lazy"
-                             alt="Fashion illustration, fabric swatches, shears and moodboard on studio table">
+                             alt="Student fashion illustration sketch, fabric swatches and tools at studio desk">
                     </div>
                     <div class="id-photo-card-body">
-                        <h3>After 12th</h3>
-                        <p>Start your fashion design journey with foundation, advanced or degree programmes.</p>
+                        <h3>Fashion design course after 12th: which one should I choose?</h3>
+                        <p><strong>Short answer:</strong> A Foundation Certificate or a B.Des or B.Voc degree are the main starting points. A degree gives a longer academic route; a certificate gives a shorter, practical start.</p>
+                        <p class="id-card-links">
+                            Read: <a class="id-link" href="{{ url('/blogs/fashion-design-course-after-10th-and-12th') }}">fashion design after 10th and 12th</a> &bull;
+                            <a class="id-link" href="{{ url('/blogs/diploma-vs-degree-in-fashion-design-whats-best-for-you') }}">diploma vs degree in fashion design</a>
+                        </p>
                     </div>
                 </article>
 
@@ -230,11 +223,11 @@
                              height="832"
                              loading="lazy"
                              style="object-position: center 22%;"
-                             alt="Graduate student developing fashion sketches and design plans at studio desk">
+                             alt="Graduate student refining design sheets and portfolio work at NIF Global studio">
                     </div>
                     <div class="id-photo-card-body">
                         <h3>After graduation</h3>
-                        <p>Build advanced design skills and specialise with higher-level programmes.</p>
+                        <p>An Advanced or Specialisation Certificate adds focused fashion design skills without repeating a full degree.</p>
                     </div>
                 </article>
 
@@ -245,11 +238,11 @@
                              height="1152"
                              loading="lazy"
                              style="object-position: center 20%;"
-                             alt="Fashion designer draping silk garment on dress form in studio">
+                             alt="Working professional draping a garment on a dress form in design studio">
                     </div>
                     <div class="id-photo-card-body">
-                        <h3>Working professionals</h3>
-                        <p>Upskill with flexible learning options. Ask about batch schedules.</p>
+                        <h3>Which fashion design course in Ghatkopar suits working professionals?</h3>
+                        <p><strong>Short answer:</strong> Contact our admissions team to confirm current class timings and any weekend or evening batch schedules.</p>
                     </div>
                 </article>
             </div>
@@ -260,53 +253,88 @@
         </div>
     </section>
 
-    {{-- 5. What the programmes focus on --}}
+    {{-- 5. Focus areas (2 x 2 desktop, 1 col mobile) --}}
     <section class="id-sec" aria-labelledby="programme-focus">
         <div class="id-wrap">
             <div class="id-sec-head">
                 <h2 id="programme-focus">What the programmes <em>focus on</em></h2>
             </div>
 
-            <div class="id-pillars-strip">
-                <div class="id-pillar-cell">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Zm0 0L8 5m6-2 2 2"/></svg>
-                    <span class="id-pillar-label">Industry<br>exposure</span>
-                </div>
-                <div class="id-pillar-cell">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
-                    <span class="id-pillar-label">Hands-on<br>training</span>
-                </div>
-                <div class="id-pillar-cell">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20"/></svg>
-                    <span class="id-pillar-label">Expert<br>mentorship</span>
-                </div>
-                <div class="id-pillar-cell">
-                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>
-                    <span class="id-pillar-label">Placement<br>support</span>
-                </div>
+            <div class="id-focus-grid-2">
+                <article class="id-focus-cell">
+                    <span class="id-focus-ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l-1 5 3 5 3 8H5l3-8 3-5-1-5Zm0 0L8 5m6-2 2 2"/></svg>
+                    </span>
+                    <div>
+                        <h3>Industry exposure</h3>
+                        <p>Students see how the fashion industry works through industry-relevant projects.</p>
+                    </div>
+                </article>
+
+                <article class="id-focus-cell">
+                    <span class="id-focus-ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+                    </span>
+                    <div>
+                        <h3>Hands-on training</h3>
+                        <p>Garment construction, textiles and design development in the studio.</p>
+                    </div>
+                </article>
+
+                <article class="id-focus-cell">
+                    <span class="id-focus-ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20"/></svg>
+                    </span>
+                    <div>
+                        <h3>Expert mentorship</h3>
+                        <p>Guided studio learning with experienced faculty. Visit the campus or contact admissions for current faculty profiles.</p>
+                    </div>
+                </article>
+
+                <article class="id-focus-cell">
+                    <span class="id-focus-ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>
+                    </span>
+                    <div>
+                        <h3>Placement support</h3>
+                        <p>Explained in the <a class="id-link" href="#placement-support">Placement support</a> section below.</p>
+                    </div>
+                </article>
             </div>
+
+            <p class="id-inline-links">
+                Read <a class="id-link" href="{{ route('why-us') }}">why students choose NIF Global</a>.
+            </p>
         </div>
     </section>
 
-    {{-- 6. Best fashion design institute in Mumbai: what to compare --}}
+    {{-- 6. College comparison --}}
     <section class="id-sec" aria-labelledby="compare-colleges">
         <div class="id-wrap">
             <div class="id-sec-head">
                 <h2 id="compare-colleges">Best fashion design institute in Mumbai: <em>what to compare</em></h2>
             </div>
+            <p class="id-sec-sub">If you are searching for the best fashion design institute in Ghatkopar or the best fashion institute in Mumbai, use this checklist. It works for any institute, including NIF Global. Check these points:</p>
 
-            <div class="id-checklist-box" style="margin-top: 12px;">
+            <div class="id-checklist-box">
                 <ul class="id-checklist">
                     @foreach($comparePoints as $point)
                         <li>
                             <span class="id-check-ic" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                             </span>
-                            <span><strong>{{ $point['label'] }}</strong> &ndash; {{ $point['text'] }}</span>
+                            <span><strong>{{ $point['label'] }}:</strong> {{ $point['text'] }}</span>
                         </li>
                     @endforeach
                 </ul>
             </div>
+
+            <p class="id-inline-links">
+                Compare further:
+                <a class="id-link" href="{{ url('/blogs/top-fashion-designing-colleges-in-mumbai') }}">top fashion designing colleges in Mumbai</a>
+                <span class="id-sep" aria-hidden="true">|</span>
+                <a class="id-link" href="{{ url('/blogs/online-vs-offline-fashion-design-courses-in-mumbai') }}">online vs offline fashion design courses</a>
+            </p>
         </div>
     </section>
 
@@ -319,61 +347,40 @@
 
             <div class="id-card-grid-4">
                 @foreach($studioCards as $card)
-                    <article class="id-studio-card">
+                    <figure class="id-studio-card">
                         <div class="id-studio-media">
                             <img src="{{ asset($card['image']) }}"
+                                 width="{{ $card['w'] }}"
+                                 height="{{ $card['h'] }}"
                                  loading="lazy"
                                  style="object-position: {{ $card['pos'] }};"
-                                 alt="{{ $card['title'] }} at NIF Global Ghatkopar">
+                                 alt="{{ $card['title'] }} — student work at NIF Global Ghatkopar">
                         </div>
-                        <div class="id-studio-body">
-                            <h3>{{ $card['title'] }}</h3>
-                            <p>{{ $card['desc'] }}</p>
-                        </div>
-                    </article>
+                        <figcaption>
+                            <strong>{{ $card['title'] }}</strong>
+                            <span>{{ $card['desc'] }}</span>
+                        </figcaption>
+                    </figure>
                 @endforeach
+            </div>
+
+            <div class="id-studio-notes">
+                <p><strong>Studio projects:</strong> Students work on garment construction and design briefs in the studio.</p>
+                <p><strong>Final collection:</strong> Contact admissions to confirm final collection or showcase details for Specialisation and Super Specialisation pathways.</p>
             </div>
 
             <div class="id-section-cta">
                 <a class="id-btn-outline" href="{{ route('gallery') }}">View full gallery <span aria-hidden="true">&rarr;</span></a>
             </div>
+            <p class="id-inline-links">See student work in the <a class="id-link" href="{{ route('gallery') }}">gallery</a>.</p>
         </div>
     </section>
-
-    {{-- 8. International Certification Programs --}}
-    <section class="id-sec" aria-labelledby="certification-programmes">
-        <div class="id-wrap">
-            <div class="id-sec-head">
-                <h2 id="certification-programmes">{{ $spec?->cert_heading ?: 'International Certification Programs' }}</h2>
-            </div>
-
-            <div class="id-card-grid-4">
-                @foreach($certCards as $card)
-                    <article class="id-studio-card">
-                        <div class="id-studio-media">
-                            <img src="{{ asset($card['image'] ?? 'images/programmes/cert-1yr-embroidery.jpg') }}"
-                                 loading="lazy"
-                                 style="object-position: center 22%;"
-                                 alt="{{ $card['title'] ?? '' }}">
-                        </div>
-                        <div class="id-studio-body">
-                            <h3>{{ $card['title'] ?? '' }}</h3>
-                            <p>{{ $card['desc'] ?? '' }}</p>
-                            <a class="id-studio-link" href="{{ route('programmes') }}#programme-details">Know More &rarr;</a>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- (NO separate Campus / Contact / Location section) --}}
 
     {{-- 9. Placement support --}}
-    <section class="id-sec" aria-labelledby="placement-support">
+    <section class="id-sec" id="placement-support" aria-labelledby="placement-heading">
         <div class="id-wrap">
             <div class="id-sec-head">
-                <h2 id="placement-support">Placement <em>support</em></h2>
+                <h2 id="placement-heading">Placement <em>support</em></h2>
             </div>
 
             <div class="id-placement-strip">
@@ -389,11 +396,14 @@
         </div>
     </section>
 
-    {{-- 10. Recognition and certifications (Reference Split Row) --}}
+    {{-- 10. Recognition and certifications --}}
     <section class="id-sec" aria-labelledby="recognition-certifications">
         <div class="id-wrap">
             <div class="id-recog-row">
-                <h2 id="recognition-certifications">Recognition and certifications</h2>
+                <div>
+                    <h2 id="recognition-certifications">Recognition and certifications</h2>
+                    <p class="id-inline-links" style="text-align: left; margin-top: 6px;">Learn more <a class="id-link" href="{{ route('about') }}">About NIF Global</a>.</p>
+                </div>
                 <ul class="id-recog-list">
                     @foreach($recognitions as $recog)
                         <li>
@@ -417,31 +427,44 @@
 
             <div class="id-table-card" style="margin-top: 12px;">
                 <div class="id-table-scroll">
-                    <table class="id-table id-table--fees">
-                        <caption>Fashion design eligibility, fee guidance and intake overview</caption>
+                    <table class="id-table id-table--meta">
+                        <caption>Fashion design eligibility, fees, EMI and intake details</caption>
                         <thead>
                             <tr>
-                                <th scope="col">Eligibility</th>
-                                <th scope="col">Fees</th>
-                                <th scope="col">EMI plans</th>
-                                <th scope="col">Next intake</th>
-                                <th scope="col">Entrance test</th>
-                                <th scope="col">M.Voc pathway</th>
+                                <th scope="col">Item</th>
+                                <th scope="col">Details</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Enquire for programme requirements</td>
+                                <th scope="row">Eligibility</th>
+                                <td>Enquire for programme-wise minimum qualification</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Fees</th>
+                                <td>On enquiry (programme-wise fee table shared by admissions)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">EMI plans</th>
+                                <td>On enquiry &mdash; confirm current payment terms with our finance team</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Next intake</th>
+                                <td>On enquiry &mdash; contact the campus for upcoming batch start dates</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Entrance test</th>
                                 <td>On enquiry</td>
-                                <td>Easy EMI &amp; 0% interest plans</td>
-                                <td>2027 admissions open</td>
-                                <td>On enquiry</td>
-                                <td>2 Years – M.Voc available</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">M.Voc pathway</th>
+                                <td>Confirm current availability with the admissions team</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
+            <p class="id-inline-links">Apply through our <a class="id-link" href="{{ route('admission-2027') }}">2027 admissions page</a>.</p>
 
             <div class="id-section-cta">
                 <a class="id-btn-maroon" href="{{ route('admission-2027') }}">Apply <span aria-hidden="true">&rarr;</span></a>
@@ -449,7 +472,7 @@
         </div>
     </section>
 
-    {{-- 12. Frequently asked questions --}}
+    {{-- 12. Frequently asked questions (matches FAQPage JSON-LD verbatim) --}}
     <section class="id-sec" aria-labelledby="fashion-faqs">
         <div class="id-wrap">
             <div class="id-sec-head">
@@ -460,11 +483,17 @@
                 @foreach($faqItems as $idx => $faq)
                     <details class="fq id-faq" @if($idx === 0) open @endif>
                         <summary>
-                            <h3>{{ $faq['q'] ?? '' }}</h3>
+                            <h3>{{ $faq['q'] }}</h3>
                             <span class="id-faq-toggle" aria-hidden="true">+</span>
                         </summary>
                         <div class="id-faq-body">
-                            <p>{{ $faq['a'] ?? '' }}</p>
+                            <p><strong>Short answer:</strong> {{ $faq['short'] }}</p>
+                            <p>
+                                {{ $faq['a'] }}
+                                @if(!empty($faq['link_url']))
+                                    {{ $faq['link_prefix'] }}<a class="id-link" href="{{ $faq['link_url'] }}">{{ $faq['link_text'] }}</a>.
+                                @endif
+                            </p>
                         </div>
                     </details>
                 @endforeach
@@ -486,11 +515,11 @@
                              width="1344"
                              height="756"
                              loading="lazy"
-                             alt="Interior design programmes at NIF Global Ghatkopar">
+                             alt="Interior design studio at NIF Global Ghatkopar">
                     </div>
                     <div class="id-other-copy">
                         <h3>Interior Design</h3>
-                        <p>Explore our Interior Design programmes and build skills for residential, commercial and retail spaces.</p>
+                        <p>Interested in interiors too? Read about our <strong>interior design programmes at NIF Global</strong>.</p>
                     </div>
                     <span class="id-other-arrow" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
@@ -509,43 +538,42 @@
         '@graph' => [
             [
                 '@type' => 'EducationalOrganization',
+                '@id' => url('/') . '/#organization',
                 'name' => 'NIF Global Ghatkopar',
                 'url' => url('/'),
-                'telephone' => $siteSettings['contact_phone_1'] ?? '+91 8433-7777-88',
-                'email' => $siteSettings['contact_email'] ?? 'nifghatkopar6@gmail.com',
+                'telephone' => '+91-8433-777788',
+                'email' => 'nifghatkopar6@gmail.com',
                 'address' => [
                     '@type' => 'PostalAddress',
-                    'streetAddress' => '311, 311A, 312, Sanghvi Square, 3rd floor, M.G. Road, Ghatkopar West',
-                    'addressLocality' => 'Mumbai',
+                    'streetAddress' => 'Sanghvi Square, 3rd floor, M.G. Road',
+                    'addressLocality' => 'Ghatkopar West',
                     'addressRegion' => 'Maharashtra',
                     'postalCode' => '400086',
                     'addressCountry' => 'IN',
                 ],
+                'sameAs' => [
+                    'https://www.instagram.com/nifglobal.ghatkopar',
+                    'https://www.facebook.com/nifdghatkopar',
+                    'https://www.youtube.com/@nifghatkopar7661',
+                ],
             ],
             [
                 '@type' => 'WebPage',
-                'name' => $spec?->meta_title ?: 'Best Fashion Design Institute in Mumbai – NIF Global Ghatkopar',
+                '@id' => $pageUrl . '#webpage',
                 'url' => $pageUrl,
+                'name' => 'Fashion Design Institute in Mumbai | Courses in Ghatkopar',
                 'inLanguage' => 'en-IN',
-            ],
-            [
-                '@type' => 'Course',
-                'name' => 'Fashion Design Courses at NIF Global Ghatkopar',
-                'description' => 'Certificate, Diploma, B.Voc, B.Des and M.Voc Fashion Design programmes with practical studio training and industry exposure.',
-                'provider' => [
-                    '@type' => 'EducationalOrganization',
-                    'name' => 'NIF Global Ghatkopar',
-                    'url' => url('/'),
-                ],
+                'dateModified' => $lastUpdatedIso,
+                'about' => ['@id' => url('/') . '/#organization'],
             ],
             [
                 '@type' => 'FAQPage',
                 'mainEntity' => array_map(fn ($item) => [
                     '@type' => 'Question',
-                    'name' => $item['q'] ?? '',
+                    'name' => $item['q'],
                     'acceptedAnswer' => [
                         '@type' => 'Answer',
-                        'text' => $item['a'] ?? '',
+                        'text' => $item['a'],
                     ],
                 ], $faqItems),
             ],

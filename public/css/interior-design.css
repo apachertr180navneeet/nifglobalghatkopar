@@ -549,6 +549,7 @@ body:has(.id-hero) header.header-dark::after {
     border: 1px solid var(--id-border);
     border-radius: 10px;
     overflow: hidden;
+    margin: 0;
     display: flex;
     flex-direction: column;
     transition: border-color 0.18s ease, transform 0.18s ease;
@@ -577,7 +578,8 @@ body:has(.id-hero) header.header-dark::after {
     text-align: center;
 }
 
-.id-practice-body h3 {
+.id-practice-body strong {
+    display: block;
     font-family: "Outfit", sans-serif;
     font-size: 0.88rem;
     font-weight: 700;
@@ -590,6 +592,81 @@ body:has(.id-hero) header.header-dark::after {
     font-size: 0.78rem;
     line-height: 1.38;
     color: var(--id-mute);
+}
+
+.id-table-footnote {
+    font-size: 0.8rem;
+    color: var(--id-mute);
+    margin: 8px auto 0;
+    text-align: center;
+}
+
+.id-updated--top {
+    text-align: center;
+    margin: 0 auto 10px;
+}
+
+/* Campus & location two-column block */
+.id-loc-block {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 18px;
+    align-items: stretch;
+    margin-top: 12px;
+}
+
+.id-loc-info {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--id-border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.id-loc-info > p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--id-body);
+}
+
+.id-loc-addr {
+    font-style: normal;
+    font-size: 0.83rem;
+    line-height: 1.58;
+    color: var(--id-body);
+    padding: 12px 14px;
+    background: var(--id-row-alt);
+    border: 1px solid var(--id-border-soft);
+    border-radius: 8px;
+}
+
+.id-loc-addr strong {
+    color: var(--id-ink);
+}
+
+.id-loc-map {
+    min-height: 240px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--id-border);
+    background: var(--id-row-alt);
+}
+
+.id-loc-map iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    border: 0;
+    display: block;
+}
+
+@media (max-width: 960px) {
+    .id-loc-block {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ---------- Placement Support (Single Hairline-Divided 5-Column Strip) ---------- */
