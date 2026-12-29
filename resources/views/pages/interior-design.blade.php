@@ -381,6 +381,41 @@
         </div>
     </section>
 
+    {{-- 8. Campus and location --}}
+    <section class="id-sec" aria-labelledby="campus-location">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="campus-location">Campus and <em>location</em></h2>
+            </div>
+
+            <div class="id-loc-block">
+                <div class="id-loc-info">
+                    <p>
+                        Our campus is at Sanghvi Square, Ghatkopar West, Mumbai, about two minutes&rsquo; walk from Ghatkopar West Metro and the local train station.
+                        For more on studying here, read our <a class="id-link" href="{{ url('/blogs/interior-design-course-in-ghatkopar') }}">guide to interior design courses in Ghatkopar</a>.
+                    </p>
+                    <address class="id-loc-addr">
+                        <strong>NIF Global Ghatkopar</strong>, 311, 311A, 312, Sanghvi Square, 3rd floor,
+                        M.G. Road, near Metro Railway Station, above HDFC Bank,
+                        Ghatkopar West, Mumbai, Maharashtra 400086<br>
+                        Phone: <a class="id-link" href="tel:+918433777788">+91 8433-7777-88</a> /
+                        <a class="id-link" href="tel:+919326573353">+91 9326-5733-53</a><br>
+                        Email: <a class="id-link" href="mailto:nifghatkopar6@gmail.com">nifghatkopar6@gmail.com</a>
+                    </address>
+                    <div>
+                        <a class="id-btn-maroon" href="https://maps.google.com/?q=Sanghvi+Square+Ghatkopar+West+Mumbai" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </div>
+                <div class="id-loc-map">
+                    <iframe title="NIF Global Ghatkopar location map"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://maps.google.com/maps?q=NIF%20Global%20Ghatkopar%20Mumbai&z=15&output=embed"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- 9. Placement support --}}
     <section class="id-sec" aria-labelledby="placement-support">
         <div class="id-wrap">

@@ -28,7 +28,7 @@
                     </ul>
                 </li>
                 <li class="has-drop">
-                    <a class="{{ request()->routeIs('programmes*') ? 'on' : '' }}" href="{{ route('programmes') }}">Programs <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+                    <a class="{{ request()->routeIs('programmes*') ? 'on' : '' }}" href="javascript:void(0)" role="button" aria-haspopup="true">Programs <svg class="nav-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
                     <ul class="drop-menu">
                         <li><a class="{{ request()->routeIs('programmes.fashion') ? 'on' : '' }}" href="{{ route('programmes.fashion') }}">{{ $navSpecialisations['fashion']->menu_label ?? 'Best Fashion Design Institute in Mumbai – NIF Global' }}</a></li>
                         <li><a class="{{ request()->routeIs('programmes.interior') ? 'on' : '' }}" href="{{ route('programmes.interior') }}">{{ $navSpecialisations['interior']->menu_label ?? 'Interior Design Institute in Mumbai – NIF Global' }}</a></li>
@@ -68,7 +68,7 @@
                 </li>
                 <li class="mobile-has-sub">
                     <div class="mobile-acc-row">
-                        <a href="{{ route('programmes') }}">Programs</a>
+                        <button type="button" onclick="this.nextElementSibling.click()" style="flex:1;background:none;border:0;text-align:left;font:inherit;font-weight:inherit;color:inherit;padding:12px 0;cursor:pointer;">Programs</button>
                         <button type="button" class="mobile-sub-toggle" aria-expanded="false" aria-label="Toggle Programs submenu">▾</button>
                     </div>
                     <ul class="mobile-sub">
