@@ -4,255 +4,19 @@
 @section('title', $spec?->meta_title ?: 'Interior Design Institute in Mumbai | Courses in Ghatkopar')
 @section('meta_description', $spec?->meta_description ?: 'Interior design courses in Ghatkopar: certificate, diploma, B.Voc and B.Des at NIF Global. AutoCAD, 3D rendering, studio and site work. Enquire today.')
 @section('meta_robots', 'index, follow')
-@section('og_image', asset($spec?->banner_image ?: 'images/programmes/interior-studio-drafting.jpg'))
+@section('og_image', asset($spec?->banner_image ?: 'images/programmes/interior-hero-wide.jpg'))
 @if(!empty($spec?->meta_keywords))
     @section('meta_keywords', $spec->meta_keywords)
 @endif
 @section('header_class', 'header-dark')
 
 @push('styles')
-<style>
-.id-hero {
-    background: linear-gradient(135deg, #2b0510 0%, #52091d 55%, #340613 100%);
-    color: #fff;
-    padding: clamp(112px, 12vw, 152px) 0 clamp(44px, 6vw, 72px);
-}
-.id-hero-grid {
-    display: grid;
-    grid-template-columns: 1.15fr .95fr;
-    gap: clamp(24px, 4vw, 48px);
-    align-items: center;
-}
-.id-eyebrow {
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: #f3c4b8;
-    margin-bottom: 10px;
-}
-.id-hero h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(2rem, 3.8vw, 3.1rem);
-    line-height: 1.15;
-    margin: 0 0 14px;
-    color: #fff;
-}
-.id-hero-line {
-    font-size: clamp(1rem, 1.5vw, 1.16rem);
-    color: rgba(255, 240, 236, .92);
-    margin: 0 0 14px;
-}
-.id-intro {
-    font-size: .98rem;
-    line-height: 1.7;
-    color: rgba(255, 240, 236, .86);
-    margin: 0 0 22px;
-}
-.id-hero-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 26px;
-    border-radius: 999px;
-    background: #fff;
-    color: #5b0920;
-    font-weight: 700;
-    text-decoration: none;
-    font-size: .95rem;
-}
-.id-hero-btn:hover {
-    background: #fcebe7;
-}
-.id-hero-media img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, .18);
-    display: block;
-}
-.id-sec {
-    padding: clamp(34px, 5vw, 56px) 0;
-    background: #fcf6f4;
-}
-.id-sec-alt {
-    background: #fff;
-}
-.id-sec h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.55rem, 2.7vw, 2.2rem);
-    color: #2e0914;
-    margin: 0 0 10px;
-    line-height: 1.22;
-}
-.id-sec h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.18rem, 1.8vw, 1.4rem);
-    color: #4f0a1d;
-    margin: 22px 0 8px;
-}
-.id-short {
-    background: #fff;
-    border-left: 4px solid #8b0d29;
-    padding: 12px 16px;
-    border-radius: 0 10px 10px 0;
-    color: #361b23;
-    font-size: .98rem;
-    line-height: 1.65;
-    margin: 0 0 18px;
-}
-.id-sec-alt .id-short {
-    background: #fcf6f4;
-}
-.id-table-wrap {
-    width: 100%;
-    overflow-x: auto;
-    background: #fff;
-    border: 1px solid #eadcd8;
-    border-radius: 14px;
-    margin-top: 14px;
-}
-.id-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 0;
-    text-align: left;
-    font-size: .95rem;
-}
-.id-table caption {
-    padding: 14px 16px 8px;
-    text-align: left;
-    font-weight: 700;
-    color: #2e0914;
-    font-size: .95rem;
-}
-.id-table th,
-.id-table td {
-    padding: 12px 16px;
-    border-top: 1px solid #f0e3df;
-    color: #361b23;
-    vertical-align: top;
-}
-.id-table thead th {
-    background: #3a0615;
-    color: #fff;
-    font-weight: 600;
-    border-top: none;
-}
-.id-table tbody th,
-table.id-table tbody tr th {
-    background: #fdf6f4 !important;
-    color: #2e0914 !important;
-    font-weight: 700;
-    width: 32%;
-}
-.id-list {
-    margin: 12px 0 16px;
-    padding-left: 20px;
-    color: #361b23;
-    line-height: 1.75;
-}
-.id-list li {
-    margin-bottom: 8px;
-}
-.id-list a,
-.id-link {
-    color: #8b0d29;
-    font-weight: 600;
-    text-decoration: underline;
-}
-.id-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-    margin-top: 18px;
-}
-.id-fig {
-    margin: 0;
-    background: #fff;
-    border: 1px solid #eadcd8;
-    border-radius: 14px;
-    overflow: hidden;
-}
-.id-fig img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    display: block;
-}
-.id-fig figcaption {
-    padding: 12px 14px;
-    font-size: .88rem;
-    color: #4b2630;
-}
-.id-loc-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 24px;
-    align-items: start;
-    margin-top: 16px;
-}
-.id-address {
-    font-style: normal;
-    background: #fcf6f4;
-    border: 1px solid #eadcd8;
-    border-radius: 14px;
-    padding: 18px;
-    line-height: 1.75;
-    color: #361b23;
-}
-.id-map iframe {
-    width: 100%;
-    height: 280px;
-    border: 1px solid #eadcd8;
-    border-radius: 14px;
-    display: block;
-}
-.id-faq-item {
-    background: #fff;
-    border: 1px solid #eadcd8;
-    border-radius: 14px;
-    padding: 18px 20px;
-    margin-bottom: 14px;
-}
-.id-faq-item h3 {
-    margin: 0 0 8px;
-}
-.id-faq-item p {
-    margin: 0 0 8px;
-    color: #361b23;
-    line-height: 1.7;
-}
-.id-faq-item p:last-child {
-    margin-bottom: 0;
-}
-.id-updated {
-    font-size: .86rem;
-    color: #6b4952;
-    margin: 0 0 8px;
-}
-@media (max-width: 860px) {
-    .id-hero-grid,
-    .id-grid-2,
-    .id-loc-grid {
-        grid-template-columns: 1fr;
-    }
-}
-@media (max-width: 480px) {
-    .id-hero-btn {
-        width: 100%;
-        justify-content: center;
-    }
-}
-</style>
+<link rel="stylesheet" href="{{ asset('css/interior-design.css') }}?v={{ filemtime(public_path('css/interior-design.css')) }}">
 @endpush
 
 @section('content')
 @php
-    $heroImage = $spec?->banner_image ?: 'images/programmes/interior-studio-drafting.jpg';
+    $heroImage = $spec?->banner_image ?: 'images/programmes/interior-hero-wide.jpg';
     $lastUpdatedIso = '2026-12-21';
     $lastUpdatedLabel = 'December 21, 2026';
     $pageUrl = $seoPageRule?->canonical_url ?: url('/interior-design-institute-in-mumbai');
@@ -273,234 +37,481 @@ table.id-table tbody tr th {
             'a' => 'Yes. Site visits, material market tours and client studio simulations are part of the semesters.',
         ],
     ];
+    $checkPoints = [
+        ['label' => 'Curriculum', 'text' => 'Current software (AutoCAD, 3ds Max, SketchUp, V-Ray) and material knowledge'],
+        ['label' => 'Studio hours', 'text' => 'How much time is spent on live projects'],
+        ['label' => 'Site exposure', 'text' => 'Regular site visits and material market tours'],
+        ['label' => 'Faculty', 'text' => 'Teachers with industry experience'],
+        ['label' => 'Recognition', 'text' => 'Documents for approvals and affiliations'],
+        ['label' => 'Location', 'text' => 'Commute from your home'],
+        ['label' => 'Transparency', 'text' => 'Published fees, eligibility and intake dates'],
+    ];
+    $placementItems = [
+        [
+            'title' => 'Portfolio curation',
+            'icon' => '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>',
+        ],
+        [
+            'title' => 'Résumé building',
+            'icon' => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5M8 9h2"/>',
+        ],
+        [
+            'title' => 'Mock interviews',
+            'icon' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+        ],
+        [
+            'title' => 'Internships at architecture firms',
+            'icon' => '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+        ],
+        [
+            'title' => 'Connections with recruiters',
+            'icon' => '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+        ],
+    ];
+    $recognitions = [
+        [
+            'title' => 'NSDC / Skill India approval',
+            'text' => 'Skill-focused design training aligned with industry standards',
+        ],
+        [
+            'title' => 'Government of Maharashtra affiliation',
+            'text' => 'Recognised academic pathway',
+        ],
+        [
+            'title' => 'NIF Global and London School of Trends certifications',
+            'text' => 'Dual industry certification across programmes',
+        ],
+    ];
 @endphp
 
-<section class="id-hero">
-    <div class="wrap id-hero-grid">
-        <div>
-            <div class="id-eyebrow">INTERIOR DESIGN • GHATKOPAR WEST, MUMBAI</div>
-            <h1>{{ $spec?->main_heading ?: 'Interior Design Institute in Mumbai: Courses in Ghatkopar' }}</h1>
-            <p class="id-hero-line">Practical interior design training at Sanghvi Square, Ghatkopar West.</p>
-            <p class="id-intro">
+<div class="id-page">
+    {{-- 1. Compact Editorial Hero Banner --}}
+    <section class="id-hero">
+        <img class="id-hero-bg"
+             src="{{ asset($heroImage) }}"
+             width="1344"
+             height="756"
+             fetchpriority="high"
+             loading="eager"
+             alt="Interior design students drafting in AutoCAD at NIF Global Ghatkopar studio">
+        <div class="id-wrap id-hero-inner">
+            <div class="id-hero-copy">
+                <h1>{{ $spec?->main_heading ?: 'Interior Design Institute in Mumbai: Courses in Ghatkopar' }}</h1>
+                <p class="id-hero-line">Practical interior design training at Sanghvi Square, Ghatkopar West.</p>
+                <div class="id-hero-actions">
+                    <a class="id-btn-hero" href="{{ route('contact') }}">Apply now <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="id-hero-curve" aria-hidden="true">
+            <svg viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,0 C115,44 260,52 430,52 L1440,52 L1440,54 L0,54 Z" fill="#8b0d29" opacity="0.72"/>
+                <path d="M0,14 C120,48 250,52 420,52 L1440,52 L1440,54 L0,54 Z" fill="#f9f2ee"/>
+            </svg>
+        </div>
+    </section>
+
+    {{-- 2. Introduction / About Interior Design Courses --}}
+    <section class="id-intro-band" aria-label="About Interior Design Courses">
+        <div class="id-wrap">
+            <p class="id-intro-copy">
                 NIF Global Ghatkopar is an interior design institute in Mumbai, located at Sanghvi Square, Ghatkopar West.
                 We offer interior designing courses from one-year certificates to four-year B.Des degrees.
                 Each programme covers drafting, AutoCAD, 3D rendering and material study, with studio work and site visits.
             </p>
-            <a class="id-hero-btn" href="{{ route('contact') }}">Apply now &rarr;</a>
         </div>
-        <div class="id-hero-media">
-            <img src="{{ asset($heroImage) }}"
-                 width="1200"
-                 height="750"
-                 alt="Interior design students drafting in AutoCAD at NIF Global Ghatkopar studio">
+    </section>
+
+    {{-- 3. Interior Design Courses & Programme Details --}}
+    <section class="id-sec" aria-labelledby="courses-offered">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="courses-offered">Interior design courses in <em>Mumbai and Ghatkopar</em></h2>
+            </div>
+            <p class="id-sec-sub">NIF Global Ghatkopar offers six interior design programmes, from a one-year Foundation Certificate to a four-year B.Des or Super Specialisation.</p>
+
+            <div class="id-table-card">
+                <div class="id-table-scroll">
+                    <table class="id-table">
+                        <caption>Interior design courses at NIF Global Ghatkopar</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Programme</th>
+                                <th scope="col">Duration</th>
+                                <th scope="col">Award</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Foundation Certificate in Interior Design</td>
+                                <td>1 year</td>
+                                <td>Certificate</td>
+                            </tr>
+                            <tr>
+                                <td>Advanced Certificate in Interior Design</td>
+                                <td>2 years</td>
+                                <td>Advanced Certificate</td>
+                            </tr>
+                            <tr>
+                                <td>Specialisation Certificate in Interior Design</td>
+                                <td>3 years</td>
+                                <td>Specialisation Certificate</td>
+                            </tr>
+                            <tr>
+                                <td>B.Voc in Interior Design</td>
+                                <td>3 years</td>
+                                <td>B.Voc</td>
+                            </tr>
+                            <tr>
+                                <td>B.Des in Interior Design</td>
+                                <td>4 years</td>
+                                <td>B.Des</td>
+                            </tr>
+                            <tr>
+                                <td>Super Specialisation in Interior Design</td>
+                                <td>4 years (8 semesters)</td>
+                                <td>Super Specialisation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="id-sec id-sec-alt" aria-labelledby="courses-offered">
-    <div class="wrap">
-        <h2 id="courses-offered">Interior design courses in Mumbai and Ghatkopar</h2>
-        <p class="id-short"><strong>Short answer:</strong> NIF Global Ghatkopar offers six interior design programmes, from a one-year Foundation Certificate to a four-year B.Des or Super Specialisation.</p>
+    {{-- 4. Which Interior Design Course Is Right for You? --}}
+    <section class="id-sec" aria-labelledby="right-course">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="right-course">Which interior design course in Ghatkopar is <em>right for you?</em></h2>
+            </div>
+            <p class="id-sec-sub">Choose a B.Des or B.Voc degree for a longer academic route, or a certificate for a shorter, practical start.</p>
 
-        <div class="id-table-wrap">
-            <table class="id-table">
-                <caption>Interior design courses at NIF Global Ghatkopar</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Programme</th>
-                        <th scope="col">Duration</th>
-                        <th scope="col">Award</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Foundation Certificate in Interior Design</td>
-                        <td>1 year</td>
-                        <td>Certificate</td>
-                    </tr>
-                    <tr>
-                        <td>Advanced Certificate in Interior Design</td>
-                        <td>2 years</td>
-                        <td>Advanced Certificate</td>
-                    </tr>
-                    <tr>
-                        <td>Specialisation Certificate in Interior Design</td>
-                        <td>3 years</td>
-                        <td>Specialisation Certificate</td>
-                    </tr>
-                    <tr>
-                        <td>B.Voc in Interior Design</td>
-                        <td>3 years</td>
-                        <td>B.Voc</td>
-                    </tr>
-                    <tr>
-                        <td>B.Des in Interior Design</td>
-                        <td>4 years</td>
-                        <td>B.Des</td>
-                    </tr>
-                    <tr>
-                        <td>Super Specialisation in Interior Design</td>
-                        <td>4 years (8 semesters)</td>
-                        <td>Super Specialisation</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="id-card-grid-3">
+                <article class="id-photo-card">
+                    <div class="id-photo-card-media">
+                        <img src="{{ asset('images/programmes/interior-hero-wide.jpg') }}"
+                             width="1344"
+                             height="756"
+                             loading="lazy"
+                             alt="Interior design desk with living room sketch, swatches, and drafting tools">
+                    </div>
+                    <div class="id-photo-card-body">
+                        <h3>After 12th: which interior design course should I pick?</h3>
+                        <p>A Foundation Certificate or a B.Des or B.Voc degree are the main starting points. Choose a degree for a longer academic route, or a certificate for a shorter, practical start.</p>
+                    </div>
+                </article>
+
+                <article class="id-photo-card">
+                    <div class="id-photo-card-media">
+                        <img src="{{ asset('images/why-choose/designer-desk.jpg') }}"
+                             width="1248"
+                             height="832"
+                             loading="lazy"
+                             style="object-position: center 22%;"
+                             alt="Graduate student sketching an interior architectural plan at a bright design studio desk">
+                    </div>
+                    <div class="id-photo-card-body">
+                        <h3>After graduation: how can I upskill in interior design?</h3>
+                        <p>An Advanced or Specialisation Certificate adds focused interior design skills without repeating a full degree.</p>
+                    </div>
+                </article>
+
+                <article class="id-photo-card">
+                    <div class="id-photo-card-media">
+                        <img src="{{ asset('images/gallery/workshop-04.jpg') }}"
+                             width="1024"
+                             height="768"
+                             loading="lazy"
+                             style="object-position: center 30%;"
+                             alt="Students exploring interior design models inside the NIF Global Ghatkopar studio">
+                    </div>
+                    <div class="id-photo-card-body">
+                        <h3>Working professionals: can I explore flexible study options?</h3>
+                        <p>Speak with our admissions team at <a class="id-link" href="{{ route('contact') }}">the campus contact page</a> to review available batch timings and schedules.</p>
+                    </div>
+                </article>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="id-sec" aria-labelledby="right-course">
-    <div class="wrap">
-        <h2 id="right-course">Which interior design course in Ghatkopar is right for you?</h2>
-        <p class="id-short"><strong>Short answer:</strong> Choose a B.Des or B.Voc degree for a longer academic route, or a certificate for a shorter, practical start.</p>
+    {{-- 5. What to Compare When Choosing Interior Design Colleges --}}
+    <section class="id-sec" aria-labelledby="compare-colleges">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="compare-colleges">What should I compare when choosing <em>interior design colleges in Mumbai?</em></h2>
+            </div>
+            <p class="id-sec-sub"><strong>Short answer:</strong> Compare curriculum, studio hours, site exposure, faculty, recognition, location and transparency of fees and intake dates.</p>
 
-        <h3>After 12th: which interior design course should I pick?</h3>
-        <p>A Foundation Certificate or a B.Des or B.Voc degree are the main starting points. Choose a degree for a longer academic route, or a certificate for a shorter, practical start.</p>
-
-        <h3>After graduation: how can I upskill in interior design?</h3>
-        <p>An Advanced or Specialisation Certificate adds focused interior design skills without repeating a full degree.</p>
-
-        <h3>Working professionals: can I explore flexible study options?</h3>
-        <p>Speak with our admissions team at <a class="id-link" href="{{ route('contact') }}">the campus contact page</a> to review available batch timings and schedules.</p>
-    </div>
-</section>
-
-<section class="id-sec id-sec-alt" aria-labelledby="compare-colleges">
-    <div class="wrap">
-        <h2 id="compare-colleges">What should I compare when choosing interior design colleges in Mumbai?</h2>
-        <p class="id-short"><strong>Short answer:</strong> Compare curriculum, studio hours, site exposure, faculty, recognition, location and transparency of fees and intake dates.</p>
-        <p>When comparing interior design colleges in Mumbai, check these points:</p>
-        <ul class="id-list">
-            <li><strong>Curriculum:</strong> Current software (AutoCAD, 3ds Max, SketchUp, V-Ray) and material knowledge</li>
-            <li><strong>Studio hours:</strong> How much time is spent on live projects</li>
-            <li><strong>Site exposure:</strong> Regular site visits and material market tours</li>
-            <li><strong>Faculty:</strong> Teachers with industry experience</li>
-            <li><strong>Recognition:</strong> Documents for approvals and affiliations</li>
-            <li><strong>Location:</strong> Commute from your home</li>
-            <li><strong>Transparency:</strong> Published fees, eligibility and intake dates</li>
-        </ul>
-    </div>
-</section>
-
-<section class="id-sec" aria-labelledby="what-you-learn">
-    <div class="wrap">
-        <h2 id="what-you-learn">What you will learn</h2>
-        <ul class="id-list">
-            <li><strong>Drafting and CAD:</strong> Floor plans, elevations and working drawings in AutoCAD</li>
-            <li><strong>3D visualisation and rendering:</strong> Realistic interiors in 3ds Max, SketchUp and V-Ray</li>
-            <li><strong>Materials, colour and lighting:</strong> Material samples, colour theory and lighting design</li>
-        </ul>
-        <p>
-            See the full <a class="id-link" href="{{ route('programmes') }}">design and retail programmes</a> list,
-            or read <a class="id-link" href="{{ route('why-us') }}">why students choose NIF Global</a>.
-        </p>
-    </div>
-</section>
-
-<section class="id-sec id-sec-alt" aria-labelledby="studio-practice">
-    <div class="wrap">
-        <h2 id="studio-practice">Studio and site practice</h2>
-        <ul class="id-list">
-            <li><strong>Site visits:</strong> Guided architectural and interior site visits across Mumbai</li>
-            <li><strong>Material market tours:</strong> Vendor and market visits to see materials in use</li>
-            <li><strong>Client studio simulations:</strong> Projects based on client-style briefs</li>
-        </ul>
-        <p>See studio work and projects in the <a class="id-link" href="{{ route('gallery') }}">gallery</a>.</p>
-
-        <div class="id-grid-2">
-            <figure class="id-fig">
-                <img src="{{ asset('images/gallery/workshop-04.jpg') }}"
-                     width="800"
-                     height="500"
-                     loading="lazy"
-                     alt="Interior design students reviewing floor plans and material samples in workshop">
-                <figcaption>Interior design studio workshop and material study at NIF Global Ghatkopar</figcaption>
-            </figure>
-            <figure class="id-fig">
-                <img src="{{ asset('images/gallery/workshop-02.jpg') }}"
-                     width="800"
-                     height="500"
-                     loading="lazy"
-                     alt="Site visit and practical project presentation by NIF Global students">
-                <figcaption>Client studio simulation and practical project presentation, Mumbai</figcaption>
-            </figure>
+            <div class="id-checklist-box">
+                <ul class="id-checklist">
+                    @foreach($checkPoints as $point)
+                        <li>
+                            <span class="id-check-ic" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <span><strong>{{ $point['label'] }}</strong> &ndash; {{ $point['text'] }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="id-sec" aria-labelledby="placement-recognition">
-    <div class="wrap id-grid-2" style="margin-top:0;">
-        <div>
-            <h2 id="placement-recognition">Placement support</h2>
-            <ul class="id-list">
-                <li>Portfolio curation</li>
-                <li>Résumé building</li>
-                <li>Mock interviews</li>
-                <li>Internships at architecture firms</li>
-                <li>Connections with recruiters</li>
-            </ul>
+    {{-- 6. What You Will Learn --}}
+    <section class="id-sec" aria-labelledby="what-you-learn">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="what-you-learn">What you will <em>learn</em></h2>
+            </div>
+
+            <div class="id-learn-strip">
+                <article class="id-learn-cell">
+                    <span class="id-learn-ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21 21 3v18H3Z"/>
+                            <path d="M11 17h6v-6"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>Drafting and CAD</h3>
+                        <p>Floor plans, elevations and working drawings in AutoCAD</p>
+                    </div>
+                </article>
+
+                <article class="id-learn-cell">
+                    <span class="id-learn-ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>3D visualisation and rendering</h3>
+                        <p>Realistic interiors in 3ds Max, SketchUp and V-Ray</p>
+                    </div>
+                </article>
+
+                <article class="id-learn-cell">
+                    <span class="id-learn-ic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                            <polyline points="2 17 12 22 22 17"/>
+                            <polyline points="2 12 12 17 22 12"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>Materials, colour and lighting</h3>
+                        <p>Material samples, colour theory and lighting design</p>
+                    </div>
+                </article>
+            </div>
+
+            <p class="id-inline-links">
+                <a class="id-link" href="{{ route('programmes') }}">&nearr; See the full design and retail programmes</a>
+                <span class="id-sep" aria-hidden="true">|</span>
+                <a class="id-link" href="{{ route('why-us') }}">Why students choose NIF Global</a>
+            </p>
         </div>
-        <div>
-            <h2>Recognition and certifications</h2>
-            <ul class="id-list">
-                <li><strong>NSDC / Skill India approval:</strong> Skill-focused design training aligned with industry standards</li>
-                <li><strong>Government of Maharashtra affiliation:</strong> Recognised academic pathway</li>
-                <li><strong>NIF Global and London School of Trends certifications:</strong> Dual industry certification across programmes</li>
-            </ul>
+    </section>
+
+    {{-- 7. Studio & Site Practice --}}
+    <section class="id-sec" aria-labelledby="studio-practice">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="studio-practice">Studio and <em>site practice</em></h2>
+            </div>
+
+            <div class="id-card-grid-3" style="margin-top: 12px;">
+                <article class="id-practice-card">
+                    <div class="id-practice-media">
+                        <img src="{{ asset('images/gallery/workshop-05.jpg') }}"
+                             width="1024"
+                             height="768"
+                             loading="lazy"
+                             style="object-position: center 25%;"
+                             alt="Interior design students presenting studio models and practical site projects at NIF Global">
+                    </div>
+                    <div class="id-practice-body">
+                        <h3>Site visits</h3>
+                        <p>Guided architectural and interior site visits across Mumbai</p>
+                    </div>
+                </article>
+
+                <article class="id-practice-card">
+                    <div class="id-practice-media">
+                        <img src="{{ asset('images/programmes/interior-studio-drafting.jpg') }}"
+                             width="1344"
+                             height="756"
+                             loading="lazy"
+                             alt="Hands comparing wood, marble, brass, and linen material samples over a floor plan">
+                    </div>
+                    <div class="id-practice-body">
+                        <h3>Material market tours</h3>
+                        <p>Vendor and market visits to see materials in use</p>
+                    </div>
+                </article>
+
+                <article class="id-practice-card">
+                    <div class="id-practice-media">
+                        <img src="{{ asset('images/contact-campus.jpg') }}"
+                             width="546"
+                             height="408"
+                             loading="lazy"
+                             style="object-position: center center;"
+                             alt="NIF Global Ghatkopar campus studio reception and project briefing space">
+                    </div>
+                    <div class="id-practice-body">
+                        <h3>Client studio simulations</h3>
+                        <p>Projects based on client-style briefs</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="id-section-cta">
+                <a class="id-btn-outline" href="{{ route('gallery') }}">View gallery <span aria-hidden="true">&rarr;</span></a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="id-sec" aria-labelledby="eligibility-admission">
-    <div class="wrap">
-        <h2 id="eligibility-admission">Eligibility, intake and admission</h2>
-        <p class="id-updated">Last updated: <time datetime="{{ $lastUpdatedIso }}">{{ $lastUpdatedLabel }}</time></p>
-        <div class="id-table-wrap">
-            <table class="id-table">
-                <caption>Eligibility and admission overview at NIF Global Ghatkopar</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Item</th>
-                        <th scope="col">Details</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row">Eligibility</th>
-                        <td>Class 10th or 12th equivalent (programme-dependent; graduates welcome for Advanced / Specialisation certificates)</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Next intake</th>
-                        <td>2027 admissions open — contact the Ghatkopar campus for batch start dates</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Application</th>
-                        <td>Apply through our <a class="id-link" href="{{ route('admission-2027') }}">2027 admissions page</a></td>
-                    </tr>
-                </tbody>
-            </table>
+    {{-- 8. Placement Support (Single hairline-divided 5-column strip — NO Location section) --}}
+    <section class="id-sec" aria-labelledby="placement-support">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="placement-support">Placement <em>support</em></h2>
+            </div>
+
+            <div class="id-placement-strip">
+                @foreach($placementItems as $item)
+                    <article class="id-placement-cell">
+                        <span class="id-placement-ic" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{!! $item['icon'] !!}</svg>
+                        </span>
+                        <h3>{{ $item['title'] }}</h3>
+                    </article>
+                @endforeach
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="id-sec id-sec-alt" aria-labelledby="interior-faqs">
-    <div class="wrap">
-        <h2 id="interior-faqs">Frequently asked questions</h2>
+    {{-- 9. Fee Structure (Immediately after Placement Support, before Recognition & Certifications) --}}
+    <section class="id-sec" aria-labelledby="fee-structure">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="fee-structure">Fee <em>structure</em></h2>
+            </div>
 
-        @foreach($faqItems as $idx => $faq)
-            <article class="id-faq-item">
-                <h3>{{ $faq['q'] }}</h3>
-                <p><strong>Short answer:</strong> {{ $faq['short'] }}</p>
-                <p>
-                    {{ $faq['a'] }}
-                    @if($idx === 0)
-                        For a deeper comparison, read <a class="id-link" href="{{ url('/blogs/best-interior-design-course-ghatkopar-diploma-vs-degree') }}">diploma vs degree in interior design</a>.
-                    @endif
-                </p>
-            </article>
-        @endforeach
-    </div>
-</section>
+            <div class="id-fee-strip">
+                <div class="id-fee-cell">
+                    <h3>Flexible Payment Options</h3>
+                    <p>Easy EMI and 0% interest plans for hassle-free learning.</p>
+                </div>
+                <div class="id-fee-cell">
+                    <h3>Personalised Guidance</h3>
+                    <p>Speak with our academic counsellors for personalised guidance on fees, EMI options, and 2027 admissions.</p>
+                </div>
+                <div class="id-fee-cell">
+                    <h3>Programme-Wise Fees</h3>
+                    <p>Shared directly on enquiry for your chosen course (Foundation Certificate through B.Des or Super Specialisation).</p>
+                </div>
+                <div class="id-fee-cta">
+                    <a class="id-btn-maroon" href="{{ route('contact') }}">Enquire Now <span aria-hidden="true">&rarr;</span></a>
+                    <a class="id-btn-outline" href="{{ route('admission-2027') }}">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 10. Recognition & Certifications (Reference Split Row) --}}
+    <section class="id-sec" aria-labelledby="recognition-certifications">
+        <div class="id-wrap">
+            <div class="id-recog-row">
+                <h2 id="recognition-certifications">Recognition and certifications</h2>
+                <ul class="id-recog-list">
+                    @foreach($recognitions as $recog)
+                        <li>
+                            <span class="id-check-ic" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                            <span><strong>{{ $recog['title'] }}:</strong> {{ $recog['text'] }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    {{-- 11. Eligibility, Intake & Admission --}}
+    <section class="id-sec" aria-labelledby="eligibility-admission">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="eligibility-admission">Eligibility, intake and <em>admission</em></h2>
+            </div>
+
+            <div class="id-table-card" style="margin-top: 12px;">
+                <div class="id-table-scroll">
+                    <table class="id-table id-table--meta">
+                        <caption>Eligibility and admission overview at NIF Global Ghatkopar</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Item</th>
+                                <th scope="col">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Eligibility</th>
+                                <td>Class 10th or 12th equivalent (programme-dependent; graduates welcome for Advanced / Specialisation certificates)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Next intake</th>
+                                <td>2027 admissions open &mdash; contact the Ghatkopar campus for batch start dates</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Application</th>
+                                <td>Apply through our <a class="id-link" href="{{ route('admission-2027') }}">2027 admissions page</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <p class="id-updated">Last updated: <time datetime="{{ $lastUpdatedIso }}">{{ $lastUpdatedLabel }}</time></p>
+
+            <div class="id-section-cta">
+                <a class="id-btn-maroon" href="{{ route('admission-2027') }}">2027 admissions <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </div>
+    </section>
+
+    {{-- 12. Frequently Asked Questions --}}
+    <section class="id-sec" aria-labelledby="interior-faqs">
+        <div class="id-wrap">
+            <div class="id-sec-head">
+                <h2 id="interior-faqs">Frequently asked <em>questions</em></h2>
+            </div>
+
+            <div class="id-faq-list">
+                @foreach($faqItems as $idx => $faq)
+                    <details class="fq id-faq" @if($idx === 0) open @endif>
+                        <summary>
+                            <h3>{{ $faq['q'] }}</h3>
+                            <span class="id-faq-toggle" aria-hidden="true">+</span>
+                        </summary>
+                        <div class="id-faq-body">
+                            <p><strong>Short answer:</strong> {{ $faq['short'] }}</p>
+                            <p>
+                                {{ $faq['a'] }}
+                                @if($idx === 0)
+                                    For a deeper comparison, read <a class="id-link" href="{{ url('/blogs/best-interior-design-course-ghatkopar-diploma-vs-degree') }}">diploma vs degree in interior design</a>.
+                                @endif
+                            </p>
+                        </div>
+                    </details>
+                @endforeach
+            </div>
+        </div>
+    </section>
+</div>
 
 @php
     $jsonLd = [

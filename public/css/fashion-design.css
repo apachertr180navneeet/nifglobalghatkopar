@@ -1,0 +1,246 @@
+/* NIF Global Ghatkopar — Fashion Design Editorial Additions */
+/* Reuses interior-design.css single-canvas cream theme & flat hairline borders. */
+
+.id-pillars-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid var(--id-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.id-pillar-cell {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-right: 1px solid var(--id-border-soft);
+    color: var(--id-maroon);
+}
+
+.id-pillar-cell:last-child {
+    border-right: 0;
+}
+
+.id-pillar-label {
+    font-family: "Outfit", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--id-ink);
+}
+
+.id-card-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.id-studio-card {
+    background: #fff;
+    border: 1px solid var(--id-border);
+    border-radius: 9px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.id-studio-card:hover {
+    border-color: var(--id-maroon-mid);
+    transform: translateY(-2px);
+}
+
+.id-studio-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--id-row-alt);
+}
+
+.id-studio-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.id-studio-body {
+    padding: 9px 10px 11px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.id-studio-body h3 {
+    font-family: "Outfit", sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--id-ink);
+    margin: 0 0 3px;
+    line-height: 1.25;
+}
+
+.id-studio-body p {
+    margin: 0;
+    font-size: 0.77rem;
+    line-height: 1.38;
+    color: var(--id-mute);
+    flex: 1;
+}
+
+.id-studio-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--id-maroon);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.id-studio-link:hover {
+    color: var(--id-maroon-deep);
+}
+
+.id-table--fees {
+    min-width: 660px;
+}
+
+.id-table--fees thead th,
+.id-table--fees tbody td {
+    text-align: center;
+    padding: 9px 10px;
+    font-size: 0.82rem;
+}
+
+.id-table--fees tbody td:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+.id-other-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.id-other-card {
+    background: #fff;
+    border: 1px solid var(--id-border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 220px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 18px 8px 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.id-other-card:hover {
+    border-color: var(--id-maroon-mid);
+    transform: translateY(-2px);
+}
+
+.id-other-media {
+    aspect-ratio: 16 / 9.5;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--id-row-alt);
+}
+
+.id-other-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.id-other-copy h3 {
+    font-family: "DM Serif Display", serif;
+    font-weight: 400;
+    font-size: 1.32rem;
+    color: var(--id-maroon);
+    margin: 0 0 3px;
+    line-height: 1.15;
+}
+
+.id-other-copy p {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.42;
+    color: var(--id-body);
+}
+
+.id-other-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.2px solid var(--id-maroon);
+    color: var(--id-maroon);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.id-other-card:hover .id-other-arrow {
+    background: var(--id-maroon);
+    color: #fff;
+}
+
+@media (max-width: 960px) {
+    .id-pillars-strip,
+    .id-card-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .id-pillar-cell {
+        border-bottom: 1px solid var(--id-border-soft);
+    }
+
+    .id-other-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .id-other-wrap > .id-btn-outline {
+        justify-self: center;
+    }
+}
+
+@media (max-width: 680px) {
+    .id-other-card {
+        grid-template-columns: 1fr;
+        padding: 8px 8px 14px;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .id-other-arrow {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .id-pillars-strip,
+    .id-card-grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .id-pillar-cell {
+        border-right: 0;
+        justify-content: flex-start;
+    }
+}

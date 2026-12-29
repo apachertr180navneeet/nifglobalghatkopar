@@ -119,11 +119,8 @@ class PageController extends Controller
     public function fashionDesign(): View
     {
         $spec = ProgrammeSpecialisation::where('key', 'fashion')->first();
-        if (! $spec) {
-            return view('pages.fashion-design');
-        }
 
-        return view('pages.specialisation', compact('spec'));
+        return view('pages.fashion-design', compact('spec'));
     }
 
     public function interiorDesign(): View
