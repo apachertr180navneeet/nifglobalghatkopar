@@ -91,6 +91,7 @@
             <form class="blp-news-form" method="POST" action="{{ route('enquiries.store') }}">
                 @csrf
                 <input type="hidden" name="source" value="blog-newsletter">
+                @include('partials.bot-guard')
                 <input type="email" name="email" required placeholder="Enter your email address">
                 <button type="submit" aria-label="Subscribe">→</button>
             </form>

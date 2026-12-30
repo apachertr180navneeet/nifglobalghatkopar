@@ -48,6 +48,7 @@
                 <form class="ct-form-grid" method="POST" action="{{ route('enquiries.store') }}">
                     @csrf
                     <input type="hidden" name="source" value="contact">
+                    @include('partials.bot-guard')
                     <input type="text" name="name" value="{{ old('name') }}" required placeholder="Full Name *">
                     <input type="email" name="email" value="{{ old('email') }}" required placeholder="Email Address *">
                     <div class="ct-phone-field">
@@ -55,7 +56,7 @@
                             <svg viewBox="0 0 21 15" width="18" height="13" aria-hidden="true"><rect width="21" height="5" fill="#FF9933"/><rect y="5" width="21" height="5" fill="#fff"/><rect y="10" width="21" height="5" fill="#138808"/><circle cx="10.5" cy="7.5" r="1.7" fill="none" stroke="#000080" stroke-width=".7"/></svg>
                             +91
                         </span>
-                        <input type="tel" name="phone" value="{{ old('phone') }}" required placeholder="Phone Number *">
+                        <input type="tel" name="phone" value="{{ old('phone') }}" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a 10-digit mobile number" placeholder="Phone Number *">
                     </div>
                     <select name="course" required>
                         <option value="">Course of Interest *</option>

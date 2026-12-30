@@ -449,6 +449,7 @@
         <form class="cr-form" method="POST" action="{{ route('enquiries.store') }}">
             @csrf
             <input type="hidden" name="source" value="home">
+            @include('partials.bot-guard')
             @if (session('contact_success'))
                 <div class="full" style="padding:12px 14px;border-radius:10px;background:#ecfdf3;border:1px solid #86efac;color:#166534;font-size:.9rem;">
                     {{ session('contact_success') }}
@@ -469,7 +470,7 @@
             </label>
             <label>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-                <input name="phone" value="{{ old('phone') }}" required type="tel" placeholder="Phone *">
+                <input name="phone" value="{{ old('phone') }}" required type="tel" inputmode="tel" maxlength="16" placeholder="Phone *">
             </label>
             <label>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>

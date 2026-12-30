@@ -122,7 +122,9 @@ Route::controller(PageController::class)->group(function () use ($aboutSlug, $pr
     }
 });
 
-Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
+Route::post('/enquiries', [EnquiryController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('enquiries.store');
 
 Route::get('/sitemap.xml', [SeoPublicController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/sitemap-{page}.xml', [SeoPublicController::class, 'sitemap'])->where('page', '[0-9]+')->name('seo.sitemap.page');
@@ -131,7 +133,9 @@ Route::get('/llms.txt', [SeoPublicController::class, 'llms'])->name('seo.llms');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AdminAuthController::class, 'login'])->name('login.submit');
+    Route::post('/login', [AdminAuthController::class, 'login'])
+        ->middleware('throttle:5,1')
+        ->name('login.submit');
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
 
     Route::middleware(['auth', EnsureUserIsAdmin::class])->group(function () {
