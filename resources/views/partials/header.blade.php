@@ -43,7 +43,7 @@
                 <li><a class="{{ request()->routeIs('contact') ? 'on' : '' }}" href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
             <div class="nav-actions">
-                <a class="btn nav-cta" href="{{ route('contact') }}">
+                <a class="btn nav-cta" href="{{ route('admission-2027') }}">
                     <span>Apply Now</span>
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
                 </a>
@@ -79,7 +79,7 @@
                 <li><a href="{{ route('gallery') }}">Gallery</a></li>
                 <li><a href="{{ route('contact') }}">Contact-us</a></li>
             </ul>
-            <a class="btn mobile-cta" href="{{ route('contact') }}">Apply Now</a>
+            <a class="btn mobile-cta" href="{{ route('admission-2027') }}">Apply Now</a>
         </div>
     </div>
 </header>

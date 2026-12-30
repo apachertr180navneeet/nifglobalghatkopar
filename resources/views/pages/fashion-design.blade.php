@@ -120,7 +120,7 @@
                 <h1>Fashion Design Institute in Mumbai: Courses in Ghatkopar</h1>
                 <p class="id-hero-line">Practical fashion design training at Sanghvi Square, Ghatkopar West.</p>
                 <div class="id-hero-actions">
-                    <a class="id-btn-hero" href="{{ route('contact') }}">Apply now <span aria-hidden="true">&rarr;</span></a>
+                    <a class="id-btn-hero" href="{{ route('admission-2027') }}?course=fashion">Apply now <span aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
         </div>

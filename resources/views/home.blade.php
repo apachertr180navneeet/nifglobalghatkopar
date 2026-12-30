@@ -14,7 +14,7 @@
             <h1 class="hh">{{ $hero?->heading ?? 'Turn Your Creativity into a Powerful Career Path' }}</h1>
             <p>{{ $hero?->subtitle ?? 'Experience NIF Global Ghatkopar, where Interior & Fashion Design, Beauty, and Business Excellence meet.' }}</p>
             <div class="hero-cta">
-                <a class="btn" href="{{ $hero?->primary_cta_url ?? '#contact' }}">{{ $hero?->primary_cta_text ?? 'Admission Open 2027 →' }}</a>
+                <a class="btn" href="{{ route('admission-2027') }}">{{ $hero?->primary_cta_text ?? 'Admission Open 2027 →' }}</a>
                 <a class="btn ghost" href="{{ $hero?->secondary_cta_url ?? '#programmes' }}">{{ $hero?->secondary_cta_text ?? 'Explore Programs' }}</a>
             </div>
             <div class="hstats">
@@ -449,7 +449,7 @@
         <form class="cr-form" method="POST" action="{{ route('enquiries.store') }}">
             @csrf
             <input type="hidden" name="source" value="home">
-            @include('partials.bot-guard')
+            @include('partials.bot-guard', ['part' => 'fields'])
             @if (session('contact_success'))
                 <div class="full" style="padding:12px 14px;border-radius:10px;background:#ecfdf3;border:1px solid #86efac;color:#166534;font-size:.9rem;">
                     {{ session('contact_success') }}
@@ -489,7 +489,10 @@
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9e1b32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
                 <textarea name="message" rows="5" placeholder="Message">{{ old('message') }}</textarea>
             </label>
-            <button type="submit" class="full">SUBMIT ENQUIRY</button>
+            <div class="cr-submit-row full">
+                @include('partials.bot-guard', ['part' => 'widget', 'turnstileTheme' => 'light', 'turnstileInline' => true])
+                <button type="submit">SUBMIT ENQUIRY</button>
+            </div>
         </form>
     </div>
     <svg class="cr-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">

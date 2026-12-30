@@ -88,12 +88,15 @@
                     {{ session('contact_success') }}
                 </div>
             @endif
-            <form class="blp-news-form" method="POST" action="{{ route('enquiries.store') }}">
+            <form class="blp-news-form" method="POST" action="{{ route('enquiries.store') }}" style="flex-wrap:wrap;background:transparent;padding:0;gap:10px;">
                 @csrf
                 <input type="hidden" name="source" value="blog-newsletter">
-                @include('partials.bot-guard')
-                <input type="email" name="email" required placeholder="Enter your email address">
-                <button type="submit" aria-label="Subscribe">→</button>
+                @include('partials.bot-guard', ['part' => 'fields'])
+                <div style="display:flex;align-items:center;gap:8px;width:100%;background:#fff;border-radius:10px;padding:4px 4px 4px 12px;">
+                    <input type="email" name="email" required placeholder="Enter your email address" style="flex:1;min-width:0;">
+                    <button type="submit" aria-label="Subscribe">→</button>
+                </div>
+                @include('partials.bot-guard', ['part' => 'widget', 'turnstileTheme' => 'light', 'turnstileAlign' => 'flex-start'])
             </form>
         </div>
     </div>

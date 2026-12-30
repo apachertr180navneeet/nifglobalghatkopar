@@ -145,7 +145,7 @@
             <h2 id="vFormTitle">{{ $activeVariant['form'] }}</h2>
             <p class="lp-form-sub">An admissions counsellor will call you back.</p>
             <form class="lp-enquire-form" id="lpEnquireForm">
-                @include('partials.bot-guard', ['turnstileTheme' => 'dark'])
+                @include('partials.bot-guard', ['part' => 'fields'])
                 <div class="lp-field">
                     <input id="f-name" type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name" required>
                 </div>
@@ -166,6 +166,7 @@
                         <option value="B.Des / B.Voc / M.Voc / BBA">B.Des / B.Voc / M.Voc / BBA</option>
                     </select>
                 </div>
+                @include('partials.bot-guard', ['part' => 'widget', 'turnstileTheme' => 'dark', 'turnstileAlign' => 'center'])
                 <button type="submit" class="btn">Get Fees &amp; Details</button>
                 <p class="lp-form-msg" id="lpFormMsg" role="status" hidden></p>
                 <p class="lp-consent">By submitting, you agree to be contacted by NIF Global Ghatkopar. <a href="{{ route('contact') }}">Privacy Policy</a></p>

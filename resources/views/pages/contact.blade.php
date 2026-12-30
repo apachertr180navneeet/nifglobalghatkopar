@@ -48,7 +48,7 @@
                 <form class="ct-form-grid" method="POST" action="{{ route('enquiries.store') }}">
                     @csrf
                     <input type="hidden" name="source" value="contact">
-                    @include('partials.bot-guard')
+                    @include('partials.bot-guard', ['part' => 'fields'])
                     <input type="text" name="name" value="{{ old('name') }}" required placeholder="Full Name *">
                     <input type="email" name="email" value="{{ old('email') }}" required placeholder="Email Address *">
                     <div class="ct-phone-field">
@@ -65,7 +65,10 @@
                         <option value="Design & Retail Management" @selected(old('course') === 'Design & Retail Management')>Design &amp; Retail Management</option>
                     </select>
                     <textarea name="message" rows="4" placeholder="Your Message">{{ old('message') }}</textarea>
-                    <button type="submit" class="ct-submit">Submit Inquiry →</button>
+                    <div style="grid-column:1 / -1;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:4px;">
+                        @include('partials.bot-guard', ['part' => 'widget', 'turnstileTheme' => 'light', 'turnstileInline' => true])
+                        <button type="submit" class="ct-submit" style="margin:0 0 0 auto;white-space:nowrap;">Submit Inquiry →</button>
+                    </div>
                 </form>
             </div>
 

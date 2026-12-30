@@ -16,7 +16,7 @@ class HeroSectionSeeder extends Seeder
                 'heading' => 'Turn Your Creativity into a Powerful Career Path',
                 'subtitle' => 'Experience NIF Global Ghatkopar, where Interior & Fashion Design, Beauty, and Business Excellence meet.',
                 'primary_cta_text' => 'Admission Open 2027 →',
-                'primary_cta_url' => '#contact',
+                'primary_cta_url' => '/admission-2027',
                 'secondary_cta_text' => 'Explore Programs',
                 'secondary_cta_url' => '#programmes',
                 'stat1_value' => '970+',
